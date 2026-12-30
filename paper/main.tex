@@ -808,9 +808,11 @@ forces $\det(D_{X_I} C')\ne0$.
 \end{proof}
 
 \begin{lemma}\label{lem:add}
-Take $b'$ positive-weight rows in Theorem~\ref{thm:W} and let
+In Theorem~\ref{thm:W} select $b'$ forms $L_i$ with $\lambda_i>0$,
+renumbered along with their weights from $1$ to $b'$. Let
 $T^0=T\cap\bigcap_{t_j<1}\ker e_j$, of dimension $u$.
-If the selected rows on $T^0$ have rank $\min(u,b')$, then
+If the restrictions of these $L_i^\sharp$ to $T^0$ have rank
+$\min(u,b')$ over $\mathcal L$, then
 $u>b'$ and $\sum_{i=1}^{b'}\lambda_i\le\sum_{j=1}^d\beta_j$.
 \end{lemma}
 \begin{proof}
@@ -819,41 +821,49 @@ The joint rank is $r-u+\min(u,b')$, strictly less than $r$ by
 \eqref{eq:Wp}. Hence $u>b'$. The rows and $J_0$ are independent.
 Extend them by coordinates to a basis, writing $J$ for the coordinates
 used, including $J_0$. Extend $J$ alone to a coordinate basis $B$.
-Every member of $B\setminus J_0$ has $t_j=1$. By \eqref{eq:W},
+For $j\in B\setminus J$ we have $t_j=1$, since otherwise $e_j|_T$
+lies in the span of $J_0\subseteq J$, contradicting independence on $B$.
+Hence $\sum_{j\in J}(1-t_j)=\sum_{j\in B}(1-t_j)$. By \eqref{eq:W},
 \[
  \sum_i\lambda_i
  \le r-\sum_{j\in B}(1-t_j)-\sum_{j\in B}(t_j-\beta_j)
- =\sum_{j\in B}\beta_j\le\sum_j\beta_j .
+ =\sum_{j\in B}\beta_j\le\sum_j\beta_j .\qedhere
 \]
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:R}]
-Decreasing $\epsilon$ strengthens the assertion for $H\ge1$.
-Suppose there are violations with $H\to\infty$ and $0<\epsilon<1$.
-Absorb $b$ by adjoining a coordinate $1$ to $h$. Put
-$\rho=\epsilon/(2n)$ and fix along a subsequence the set $I$ of errors
-$E_i=(Xq+Yh-p)_i$ of size $<H^{1-\rho}$. All other factors
-$(p_i)_{\out}|E_i|$ are at least $H^{1-\rho}$. Consequently $b'=|I|>0$
-and
+Suppose \eqref{eq:rpp} fails for arbitrarily large $H$.
+Set $\delta=\min\{\epsilon,1\}/2$ and $\rho=\delta/n$.
+For $E_i=(Xq+Yh+b-p)_i$, fix $I=\{i:|E_i|<H^{1-\rho}\}$
+along a subsequence. Put $b'=|I|$. Each omitted factor $(p_i)_{\out}|E_i|$ is at least $H^{1-\rho}$.
+Since $(n-b')\rho\le\delta$ and $2\delta\le\epsilon$,
 \[
- \PO(q)\PO(h)\PO(p_I)\prod_{i\in I}|E_i|<H^{b'-\epsilon/2}.
+ \PO(q)\PO(h)\PO(p_I)\prod_{i\in I}|E_i|<H^{b'-\delta}.
 \]
-Take $a=(q,h,p_I)$ of length $d$. For $i\in I$ we have
-$|p_i|\le |(Xq+Yh)_i|+|E_i|=O(H)$. This is where the restriction
-to $I$ matters. It gives $\widehat H=\|a\|_\infty\asymp H$.
-Extract the limits in Theorem~\ref{thm:W}, and the row weights
+Thus $b'>0$, since the integer factors are at least one.
+Adjoin $1$ to $h$ and the column $b$ to $Y$.
+Take $a=(q,p_I,h)$ of length $d$ and put $A=\|a\|_\infty\ge H$.
+Since $b'-\delta\ge0$, the bound persists with $H$ replaced by $A$.
+For $H>1$ put
 \[
- \lambda_i=\lim\min\{d+2,\log(\widehat H/|E_i|)/\log\widehat H\},
+ \alpha_j=\log((a_j)_{\out})/\log A,\qquad
+ \ell_i=\min\{d+2,1-\log|E_i|/\log A\}\quad(i\in I),
 \]
-assigning $d+2$ to a zero error. Each is at least $\rho$.
-Their sum exceeds $\sum_j\beta_j$. If a weight reaches the cap, use
-$\sum_j\beta_j\le d$. Otherwise no truncation is active on a tail.
-Taking logarithms of the strict product bound and using
-$\log H/\log\widehat H\to1$ gives
-$\sum_i\lambda_i\ge\sum_j\beta_j+\epsilon/2$.
-All coordinates of $h$ vanish on $T^0$ because the corresponding exponents
-satisfy $t_j\le1-\tau<1$. Thus the restrictions of the error rows are
-those of $[X_I^\sharp\mid-I_{b'}]$. Lemmas~\ref{lem:transfer} and
+using $\ell_i=d+2$ if $E_i=0$. Then $0\le\alpha_j\le1$,
+$\ell_i\ge\rho$ and $|E_i|\le A^{1-\ell_i}$.
+If any $\ell_i=d+2$, then $\sum_j\alpha_j+\delta\le d+\delta
+\le\sum_{i\in I}\ell_i$. Otherwise logarithms give
+$\sum_j\alpha_j+\sum_{i\in I}(1-\ell_i)\le b'-\delta$.
+Thus in both cases $\sum_j\alpha_j+\delta\le\sum_{i\in I}\ell_i$.
+Pass to a common subsequence with fixed zero pattern and the limits
+in Theorem~\ref{thm:W}, using $A$ as height and $\lambda_i=\lim\ell_i$.
+Then $\sum_j\beta_j+\delta\le\sum_{i\in I}\lambda_i$ with
+$\lambda_i\ge\rho>0$.
+
+All coordinates of $h$ vanish on $T^0$ because their absolute values
+are at most $H^{1-\tau}\le A^{1-\tau}$, so $t_j\le1-\tau<1$.
+Thus the restrictions of the error rows are those of
+$[X_I^\sharp\mid-I_{b'}]$. Lemmas~\ref{lem:transfer} and
 \ref{lem:add} contradict the strict excess.
 \end{proof}
 \section{Examples and sharpness}
@@ -963,7 +973,7 @@ gives, for all sufficiently large $L$,
  f\ge \frac{H^{1-\delta/2}}{C_X^{m+n}}
    \ge H^{1-\delta}
 \]
-for every factor $f$ of $P$. Replacing $f\ge1$ by $H$ multiplies
+for every factor $f$ of $P$. Each $f$ is at least one. Replacing $f$ by $H$ multiplies
 $PV$ by $H/f$, so $(H/f)PV\le C_X^{m+n}H^n$. Combine this with
 $PV\ge H^{n-\delta/2}$ and increase the threshold to absorb the constant.
 In particular each factor is $H^{1+o(1)}$ on this same sequence.

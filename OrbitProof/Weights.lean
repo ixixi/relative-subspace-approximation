@@ -3,8 +3,7 @@ module
 public import Mathlib
 
 /-!
-Candidate elementary lemmas for the last rank and weight calculations.
-These proofs have not been checked in the pinned toolchain.
+Elementary lemmas for the rank and weight calculations in Lemma 7.2.
 -/
 
 public section
