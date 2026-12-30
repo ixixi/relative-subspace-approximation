@@ -1,0 +1,146 @@
+module	claims
+OrbitProof.Algebra.Composite	SEP SHARP
+OrbitProof.Algebra.Disjoint	SEP SHARP
+OrbitProof.Algebra.Domain	DOM R0
+OrbitProof.Algebra.Full	SEP SHARP
+OrbitProof.Algebra.Localize	SEP SHARP
+OrbitProof.Algebra.MatrixSpec	R0
+OrbitProof.Algebra.PlaneRank	R0
+OrbitProof.Algebra.Rows	R0
+OrbitProof.Algebra.Separation	SEP
+OrbitProof.Algebra.Sharp	SEP SHARP
+OrbitProof.Algebra.Specialize	DOM R0
+OrbitProof.Algebra.Transfer	R0
+OrbitProof.Estimates.Arch	SCALAR ST
+OrbitProof.Estimates.Block	W
+OrbitProof.Estimates.Clear	W
+OrbitProof.Estimates.Column	COST
+OrbitProof.Estimates.Cost	COST E
+OrbitProof.Estimates.Escape	SCALAR ST
+OrbitProof.Estimates.Expansion	SCALAR ST
+OrbitProof.Estimates.Finite	W
+OrbitProof.Estimates.FiniteRate	W
+OrbitProof.Estimates.FixedFormula	W
+OrbitProof.Estimates.Marked	COST E
+OrbitProof.Estimates.OnPlane	W
+OrbitProof.Estimates.Outside	W
+OrbitProof.Estimates.PlaceVersion	SCALAR COST
+OrbitProof.Estimates.Product	SCALAR ST
+OrbitProof.Estimates.RankForm	W WPLUS
+OrbitProof.Estimates.RankLoss	DET WPLUS
+OrbitProof.Estimates.RankTest	DET WPLUS
+OrbitProof.Estimates.Rate	W
+OrbitProof.Estimates.Residual	W
+OrbitProof.Estimates.Rows	W
+OrbitProof.Estimates.Scalar	SCALAR ST
+OrbitProof.Estimates.ScalarArch	SCALAR ST
+OrbitProof.Estimates.ScalarSpec	SCALAR ST
+OrbitProof.Estimates.ScalarStage	SCALAR ST
+OrbitProof.Estimates.Stage	SCALAR ST
+OrbitProof.Estimates.TestRows	W
+OrbitProof.Estimates.Threshold	W
+OrbitProof.Estimates.Weight	W
+OrbitProof.Estimates.WeightPlus	W WPLUS
+OrbitProof.Estimates.WeightSpec	W WPLUS
+OrbitProof.Estimates.WeightStage	W
+OrbitProof.Estimates.Witness	W WPLUS
+OrbitProof.Examples.Applications	WR EXPLICIT POWER OPT
+OrbitProof.Examples.Argument	PI LAMBDA EXPLICIT
+OrbitProof.Examples.Auxiliary	OPT
+OrbitProof.Examples.BadShift	OPT
+OrbitProof.Examples.Columns	WR
+OrbitProof.Examples.Dirichlet	POWER OPT
+OrbitProof.Examples.Explicit	EXPLICIT
+OrbitProof.Examples.Factors	OPT
+OrbitProof.Examples.Height	POWER OPT
+OrbitProof.Examples.Numerical	WR EXPLICIT POWER OPT
+OrbitProof.Examples.Optimal	OPT
+OrbitProof.Examples.Pair	EXPLICIT
+OrbitProof.Examples.Pigeonhole	POWER OPT
+OrbitProof.Examples.Power	POWER
+OrbitProof.Examples.PowerData	POWER
+OrbitProof.Examples.Projection	WR
+OrbitProof.Examples.RationalFamily	EXPLICIT
+OrbitProof.Examples.Rectangle	OPT
+OrbitProof.Examples.Remainder	WR
+OrbitProof.Examples.RemainderR0	WR EXPLICIT POWER
+OrbitProof.Examples.ShiftLimit	OPT
+OrbitProof.Examples.Simultaneous	WR EXPLICIT POWER OPT
+OrbitProof.Examples.Wronskian	WR
+OrbitProof.Filtration.Bidegree	GROW
+OrbitProof.Filtration.Blocks	BLOCK
+OrbitProof.Filtration.Chart	PLANE
+OrbitProof.Filtration.ColumnBasis	BLOCK
+OrbitProof.Filtration.Conjugate	PLANE
+OrbitProof.Filtration.Evaluation	GROW
+OrbitProof.Filtration.Greedy	GROW
+OrbitProof.Filtration.Growth	GROW PLANE
+OrbitProof.Filtration.Lift	LIFT BLOCK
+OrbitProof.Filtration.Limit	PLANE
+OrbitProof.Filtration.Minor	PLANE
+OrbitProof.Filtration.Plane	PLANE
+OrbitProof.Filtration.Plateau	PLANE
+OrbitProof.Filtration.Result	STAB PLANE BLOCK LIFT
+OrbitProof.Filtration.Stabilize	STAB
+OrbitProof.Input.Height	E COST
+OrbitProof.Input.Periods	CP PI
+OrbitProof.Input.Subspace	ST
+OrbitProof.Library	CP ST SEP
+OrbitProof.Matrix.Addition	ADD RPP
+OrbitProof.Matrix.Application	RPP RP
+OrbitProof.Matrix.Bases	ADD RPP
+OrbitProof.Matrix.Encode	RPP
+OrbitProof.Matrix.Exponents	RPP
+OrbitProof.Matrix.Extract	RPP
+OrbitProof.Matrix.Height	RPP
+OrbitProof.Matrix.Joint	ADD RPP
+OrbitProof.Matrix.Mixed	ADD RPP
+OrbitProof.Matrix.Pack	RPP
+OrbitProof.Matrix.Parameters	RPP
+OrbitProof.Matrix.Positive	ADD RPP
+OrbitProof.Matrix.ProductSpec	R RPP RP
+OrbitProof.Matrix.Rank	R0 W
+OrbitProof.Matrix.Restricted	ADD RPP
+OrbitProof.Matrix.Retained	RPP
+OrbitProof.Matrix.Transfer	R0 W
+OrbitProof.Matrix.Truncate	RPP
+OrbitProof.Matrix.Weak	R
+OrbitProof.Nearest.Bound	R
+OrbitProof.Nearest.Budget	R
+OrbitProof.Nearest.Restriction	R
+OrbitProof.Nearest.Scale	R
+OrbitProof.Nearest.Shift	RP
+OrbitProof.Orbit.Basic	E
+OrbitProof.Orbit.Conjugates	E
+OrbitProof.Orbit.Factorial	LAMBDA
+OrbitProof.Orbit.Factorial.Cut	LAMBDA
+OrbitProof.Orbit.Factorial.Examples	LAMBDA
+OrbitProof.Orbit.Factorial.Lines	LAMBDA
+OrbitProof.Orbit.Factorial.Series	LAMBDA
+OrbitProof.Orbit.Families	E
+OrbitProof.Orbit.Field	E
+OrbitProof.Orbit.Joint	E
+OrbitProof.Orbit.Places	E
+OrbitProof.Orbit.Polynomial	E
+OrbitProof.Orbit.Subsequence	E
+OrbitProof.Pivot.ArchAt	PIVOT TENSOR W
+OrbitProof.Pivot.AtPlace	PIVOT TENSOR W
+OrbitProof.Pivot.BlockDet	DET
+OrbitProof.Pivot.BlockExpansion	PIVOT TENSOR W
+OrbitProof.Pivot.Cofactor	DET
+OrbitProof.Pivot.Comparison	PIVOT
+OrbitProof.Pivot.Coordinates	TENSOR
+OrbitProof.Pivot.DetEstimate	DET
+OrbitProof.Pivot.DetPolynomial	DET
+OrbitProof.Pivot.Limit	TENSOR
+OrbitProof.Pivot.Moving	DET
+OrbitProof.Pivot.MovingRate	DET
+OrbitProof.Pivot.Pivot	PIVOT
+OrbitProof.Pivot.Rank	PIVOT
+OrbitProof.Pivot.Represent	DET
+OrbitProof.Pivot.Scale	SCALE
+OrbitProof.Pivot.Selection	PIVOT
+OrbitProof.Pivot.Tensor	TENSOR PIVOT
+OrbitProof.Pivot.ValueKernel	TENSOR
+OrbitProof.Weights	ADD
+OrbitReview.Solution	EXPLICIT

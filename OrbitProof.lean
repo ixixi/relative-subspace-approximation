@@ -1,3 +1,13 @@
 module
 
 public import OrbitProof.Library
+public import OrbitProof.Weights
+public import OrbitProof.Pivot.Coordinates
+public import OrbitProof.Pivot.ValueKernel
+public import OrbitProof.Estimates.PlaceVersion
+public import OrbitProof.Estimates.RankForm
+public import OrbitProof.Estimates.WeightPlus
+public import OrbitProof.Matrix.Application
+public import OrbitProof.Orbit.Factorial.Examples
+public import OrbitProof.Examples.Simultaneous
+public import OrbitProof.Examples.Explicit

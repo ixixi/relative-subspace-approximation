@@ -1,0 +1,61 @@
+version: v0.4
+project:
+  name: A relative subspace theorem and sharp multiplicative approximation with sparse perturbations
+  description: >
+    A relative weight inequality and a strict rank bound yield a product estimate
+    for all integer numerators with shifts and smaller integer parameters.
+    The comparison covers the explicit family of remainder matrices at the sum
+    of pi and Liouville's constant.
+  authors:
+    - Yuri Odagiri
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11J13"]
+sources:
+  - title: A relative subspace theorem and sharp multiplicative approximation with sparse perturbations
+    authors: [YURI ODAGIRI]
+    type: paper
+    relationship: formalizes
+    location: "Preprint dated 31 December 2026, Section 9, explicit uniform family from Theorem 2.3 and Corollary 8.1"
+    note: "The preprint in paper/main.pdf and its Lean proof were developed together."
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.35.0 with Lake and mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679."
+  notes: >
+    Yuri Odagiri supplied source material and commissioned development,
+    formalization and review. Codex agents developed proofs, implemented and
+    checked the formalization, ported the upstream library and revised and
+    proofread the English preprint.
+review:
+  status: unchecked
+  notes: "The Lean checks concern proofs and their declarations. No independent human review is asserted."
+alignment:
+  statements:
+    - source: "Section 9, explicit remainder matrices with polynomial parameters and shifts at the sum of pi and Liouville's constant"
+      lean: OrbitReview.wronskian_perturbed
+      module: OrbitReview.Solution
+      status: proved
+status:
+  scope: >
+    The comparison concerns one theorem. The independent reference statement
+    has a deliberate placeholder isolated from the solution. The correspondence
+    for the rest of the paper is in checks/claims.tsv.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: OrbitReview.wronskian_perturbed
+      file: OrbitReview/Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+related_formalizations:
+  - id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean"
+    relationship: builds-on
+    note: >
+      Uses the projective subspace theorem for curve periods, membership of
+      pi in the same field and transcendence of pi. See vendor/oai/README.md
+      for the declarations, import closures and compatibility changes.

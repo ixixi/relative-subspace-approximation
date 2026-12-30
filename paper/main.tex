@@ -1,0 +1,1029 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[top=27mm,bottom=27mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{163D61}
+\definecolor{sea}{HTML}{11685C}
+\usepackage[colorlinks,allcolors=ink,hypertexnames=false]{hyperref}
+\hypersetup{
+  pdfauthor={YURI ODAGIRI},
+  pdftitle={A relative subspace theorem and sharp multiplicative approximation with sparse perturbations},
+  pdfsubject={Preprint in number theory}}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Relative subspace approximation}
+\fancyhead[R]{\small\sffamily\color{ink}Yuri Odagiri}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}Preprint}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\kk}{\overline{\Q}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HT}{\mathrm H}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\PO}{P_{\out}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Fr}{\operatorname{Frac}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\linkup}[2]{\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/Transcendence/#1}{#2}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\sffamily\bfseries\color{sea} NUMBER THEORY}\\[10pt]
+{\LARGE\bfseries\color{ink}A relative subspace theorem and sharp\\[3pt] multiplicative approximation\\[3pt] with sparse perturbations\par}
+\medskip
+{\large \href{https://orcid.org/0009-0001-2250-1784}{YURI ODAGIRI}}\\[5pt]
+{\small\sffamily Preprint \enspace $\cdot$ \enspace 31 December 2026}
+\end{center}
+
+\begin{abstract}
+How small can the product of the errors in a fixed system of linear
+forms be when all integer numerators are allowed? We give a lower
+bound for matrices over a compositum. One coefficient field satisfies
+a subspace theorem, and the other admits approximations by rational
+expressions in small-height numbers and units. We prove that the
+fields are linearly disjoint over the algebraic numbers. A common
+limiting plane gives both a weight inequality and a strict rank
+bound for the rows with positive weight. Under a determinant condition
+this yields a sharp estimate involving the parts of all numerator
+and denominator coordinates away from any fixed finite set of primes.
+The estimate allows fixed shifts and smaller integer parameters.
+We apply it to matrices of polynomial remainders at the sum of
+$\pi$ and Liouville's constant.
+\end{abstract}
+\section{The example and the problem}
+\label{sec:example}
+Let $S_0$ be a finite set of rational primes. For $a\in\Z\setminus\{0\}$ put
+$a_{\out}=|a|\prod_{p\in S_0}|a|_p$, with $|p|_p=p^{-1}$, and put
+$0_{\out}=1$. For an integer vector $a$ write $\PO(a)=\prod_j(a_j)_{\out}$.
+Consider
+\[
+ \Lambda=\sum_{j\ge1}10^{-j!},\qquad x=\pi+\Lambda,\qquad
+ X=\begin{pmatrix}-x^2&-2x^3\\2x&3x^2\end{pmatrix}.
+\]
+We prove that for every $\epsilon>0$ and all sufficiently
+large $H=\max(|u|,|v|)$ one has
+\begin{equation}\label{eq:explicit}
+ \begin{aligned}
+ u_{\out}v_{\out}(p_1)_{\out}(p_2)_{\out}
+ &\,|x^2u+2x^3v-p_1|\\
+ &{}\cdot|2xu+3x^2v-p_2|\ \ge H^{2-\epsilon}
+ \end{aligned}
+\end{equation}
+for \emph{all} integers $p_1,p_2$. We have negated the first row and
+replaced its numerator by its negative. Both absolute values and the
+parts away from $S_0$ are unchanged by this sign change.
+The relation $3X_{11}+X_{22}=0$ precludes an argument requiring
+linear independence of all the minors together with $1$.
+
+The numerator matters even in one dimension. A bound in terms
+of the distance to the nearest integer cannot distinguish two
+numerators with very different parts away from $S_0$. We retain
+both parts in \eqref{eq:explicit} and allow every choice of $p$.
+Theorem~\ref{thm:R} also allows an inhomogeneous term $Yh+b$.
+Here $Y,b$ are fixed, the coordinates of $h$ are bounded by
+$H^{1-\tau}$ for a fixed $\tau>0$, and the product acquires the
+additional factor $\PO(h)$. Section~\ref{sec:sharp} shows why
+this factor is needed.
+
+\paragraph{The determinant condition.}
+Write $k=\overline{\mathbb Q}\subset\C$. The perturbations form a
+field $E$ containing $k$, defined by simultaneous approximations in
+Definition~\ref{def:E}. Our test on $X$ asks for nonvanishing of
+$\det(XA-B)$ whenever $\binom AB$ has full column rank over the
+algebraic closure of $E$ in $\C$. It is a pointwise test. After
+transposition, the polynomials have the same form as the defining
+polynomials of the hypersurfaces in \cite[(2.3)--(2.5)]{BKM}. In
+that setting the test concerns the image of the support in each
+ball and uses real coefficient matrices. A Federer measure and a good,
+weakly non-planar map give strong extremality of the image
+measure \cite[Theorem~2.3]{BKM}. Here the matrix is specified in
+advance. The relation among its entries in the example above is
+compatible with every one of our determinant tests.
+
+\paragraph{Weights and the coefficient fields.}
+Breuillard and de Saxc\'e obtain a filtration by rational subspaces
+and asymptotic slopes of successive minima for almost every matrix
+on an analytic manifold under an algebraicity hypothesis on the
+Zariski closure \cite[Theorem~3]{BdS}. Their $S$-arithmetic inheritance
+principle concerns a good measure and the Pl\"ucker closure of its
+support \cite[Theorem~9]{BdS}. Twisted heights over number fields
+also encode weights on linear forms, as in
+\cite[Theorem~2.3]{EF}. In the moving-target theorem recorded in
+\cite[Theorem~2.8]{GW}, the hyperplanes are defined over a number
+field and have height negligible relative to the points. The unit
+variables below may have height of the same order as our scale.
+A difficulty for our fixed matrices is that
+both coefficient fields may contain transcendental numbers. We
+separate the two factors of a tensor product and work with the
+formal rank of the restricted forms. The same limiting plane works
+for all the tests in Theorem~\ref{thm:W}. Its strict rank constraint
+is used to remove the smaller parameters from the test space.
+
+For the field $\PP$ of curve periods, Krisman
+\cite[Theorem~1.1]{Krisman} deduces transcendence of a lacunary
+base expansion over $\PP$ from a subspace theorem. In particular
+that result already covers transcendence of $\Lambda$ over $\PP$.
+Darling \cite[Theorems~1--2]{Darling} uses a scalar two-coordinate
+finite-prime estimate to control repeated digit blocks. The example
+\eqref{eq:explicit} instead requires a product estimate at a
+specified matrix involving both fields. Long \cite[Theorem~1]{Long}
+proves linear disjointness for broad Siegel $E$-values and Mahler
+values using a positive-density subspace theorem. He also proves
+a linear upper bound for polynomial approximation exponents in the
+algebraic closure of their compositum \cite[Theorem~1]{LongClass}.
+Our letter $E$ refers to an approximation condition, independent of
+any functional equation. We obtain the exact polynomial exponents
+for real elements of $\Omega E$ outside $E$ in
+Corollary~\ref{cor:power}.
+
+\paragraph{Plan of the proof.}
+Sections~\ref{sec:plane} and~\ref{sec:pivot} construct the plane and
+select the columns used in the subspace theorem. There are two
+applications of this selection. A scalar estimate first separates the
+fields in Section~\ref{sec:sep}. For a system of forms the same
+selection gives the weight inequality in Section~\ref{sec:W}.
+A second use of the scalar estimate, now on a determinant, forces a
+strict rank drop on that very plane. Section~\ref{sec:R} converts
+these conclusions to a product bound by restricting to the coordinates
+of full growth.
+
+\section{Two fields and a matrix inequality}
+\label{sec:setup}
+Write $k=\kk\subset\C$. A number field $K$ has absolute values extending
+the standard ones, with weights $d_v=[K_v:\Q_v]/[K:\Q]$. Use the absolute
+logarithmic height $h$, so that $h([x])=\sum_vd_v\log\max_j|x_j|_v$
+for $x\ne0$, and $h(u)=h([1:u])$.
+
+\paragraph{External input $\mathrm{ST}(\Omega)$.}
+For a field $k\subseteq\Omega\subseteq\C$ assume the following
+statement for every number field $K$, every finite set $S$ of places
+containing the infinite ones, and every dimension $\ell\ge2$.
+At infinity take a representing embedding and $\ell$ independent
+fixed linear forms with coefficients in $\Omega$. Apply that embedding to
+the coordinates, leaving the coefficients fixed. At the finite places of
+$S$ take the coordinate forms. For every $\epsilon>0$ the nonzero $x\in K^\ell$
+satisfying
+\[
+ \prod_{v\in S}\prod_{i=1}^{\ell}
+ \left(\frac{|M_{vi}(x)|_v}{\|x\|_v}\right)^{d_v}
+ <\exp\bigl(-(\ell+\epsilon)h([x])\bigr)
+\]
+are covered by finitely many proper $K$-linear subspaces. Here
+$\|x\|_v=\max_j|x_j|_v$. For $\Omega=\PP$, the field
+generated over $k$ by iterated integrals on smooth affine curves over $k$
+along piecewise $C^1$ paths with algebraic endpoints, the projective
+theorem in \cite{CP} supplies this input. Its finite-place forms may
+have algebraic coefficients. We take the identity matrix at each such
+place. Its field of complex coefficients is precisely $\PP$, viewed
+over $\Q$. In particular, all assertions below for $\PP$ use a theorem
+with the same choice of embedded field.
+For the rest of the paper assume $\mathrm{ST}(\Omega)$.
+
+\begin{lemma}\label{lem:st}
+For $N\to\infty$ let $x$ be nonzero and integral outside $S$,
+with $h([x])\le CN$ and $C\ge0$. If the product of the unnormalised evaluations
+with weights $d_v$ is at most $e^{-\kappa N}$ for some $\kappa>0$,
+one fixed nontrivial $K$-linear relation holds infinitely often.
+For $\ell=1$ such an estimate is impossible.
+\end{lemma}
+\begin{proof}
+The sum over $S$ of $d_v\log\|x\|_v$ is at least $h([x])$.
+Take $\epsilon=\kappa/(1+C)$. The strict inequality follows even
+for height zero. Now use the finite cover. In dimension one the
+product formula gives a fixed positive lower bound.
+\end{proof}
+
+\begin{definition}\label{def:E}
+A finite tuple $u$ admits our approximations if one can first fix
+a Galois number field $K\subset\C$, $S$, the number $s$ of variables $y$,
+a degree bound $D$ and a constant $C>0$. For each $0<\sigma\le1$ and
+$A\ge1$ one may then fix $t,U$ and a finite list of polynomial tuples
+$(D_0,G_1,\ldots,G_g)$ over $K$ of total degrees at most $D$ in $y$
+and $U$ in $z$, separately. At every sufficiently large integer $N$
+one can choose one tuple and $y\in K^s,z\in K^t$ such that
+\begin{equation}\label{eq:approx}
+ h(y_i)\le C\sigma N,\qquad D_0(y,z)\ne0,\qquad
+ |G_i(y,z)/D_0(y,z)-u_i|\le e^{-AN}.
+\end{equation}
+For each $j$ the chosen sequence $z_j$ consists eventually of $S$-units
+of height $O_{\sigma,A}(N)$ or has height $o(N)$. The latter alternative
+allows zero. All these bounds refer to the same choices for every
+sufficiently large $N$. The approximation uses the
+distinguished inclusion $K\subset\C$. Denote the set of admissible
+single entries by $E$.
+\end{definition}
+For bookkeeping we may invert one positive rational integer $m$.
+Take the product of the distinct residue primes of the finite places
+in $S$. For any $S$-unit $z$, some power $m^a$ clears the denominators
+of both $z$ and $z^{-1}$. Indeed, each denominator is supported on these
+primes, so their product divides a power of $m$. Conversely, for any
+fixed $m$ these two integrality conditions imply $|z|_v=1$ wherever
+$v$ is finite and $|m|_v=1$. This description persists in a compositum
+and under conjugation. We may include in $S$ all the places above $S_0$.
+
+Two tuples can be approximated together over the compositum of their
+Galois fields. Multiply the two integers $m$, concatenate the variable
+blocks, and pair the two finite lists. If the denominators are $D_1,D_2$,
+multiply the first numerators by $D_2$ and the second by $D_1$.
+The degrees add and the ratios stay unchanged. Iteration gives one
+approximation to any finite family of entries of $E$.
+
+Algebraic constants have exact approximations over splitting fields.
+For sums, products and reciprocals first request accuracy $A+1$.
+Writing $\delta=e^{-(A+1)N}$, errors at most $\delta\le1$ in $u,v$
+give errors at most $2\delta$ in their sum and
+$(|u|+1+|v|)\delta$ in their product. If $u\ne0$, the approximants
+eventually have modulus at least $|u|/2$, so interchanging numerator and
+denominator costs at most $2\delta/|u|^2$ in the reciprocal.
+Each bound is eventually at most $e^{-AN}$. Thus $E$ is a field containing $k$.
+
+Append the Galois conjugates of the variables. The height is unchanged
+and the new first block still has fixed size before $\sigma,A$ are chosen.
+At any infinite place the representing embedding restricts to an
+automorphism of $K$ followed by the distinguished inclusion.
+Apply its inverse to the polynomial coefficients and use the corresponding
+conjugate variables. The degrees stay unchanged and the embedding recovers
+the original ratios.
+
+Write $F=\Omega E$ and let $\bar E$ be the algebraic closure of $E$ in $\C$.
+For $X\in M_{n,m}(F\cap\R)$ with $n,m\ge1$ put $D_X=[X\mid-I_n]$.
+Our condition is
+\begin{equation}\tag{R0}\label{eq:r0}
+ \det(D_X C)\ne0\quad
+ (C\in M_{m+n,n}(\bar E),\ \rk C=n).
+\end{equation}
+\begin{theorem}[Multiplicative approximation, R++]\label{thm:R}
+Assume $\mathrm{ST}(\Omega)$ and \eqref{eq:r0}. Fix $S_0$, $b\in(F\cap\R)^n$,
+$Y\in M_{n,k_0}(F\cap\R)$, $k_0\ge0$, $0<\tau\le1$ and $\epsilon>0$.
+For every $q\in\Z^m$ of sufficiently large height $H=\|q\|_\infty$,
+every $h\in\Z^{k_0}$ with $|h_j|\le H^{1-\tau}$ and every $p\in\Z^n$,
+\begin{equation}\label{eq:rpp}
+ \PO(q)\PO(h)\PO(p)\prod_{i=1}^n |(Xq+Yh+b-p)_i|
+ \ \ge H^{n-\epsilon}.
+\end{equation}
+\end{theorem}
+When $k_0=0$ this is R+. Taking nearest integers then gives
+$\PO(q)\prod_i\|(Xq+b)_i\|_{\R/\Z}\ge H^{-\epsilon}$ by starting
+with $\epsilon/2$ and using $\PO(p)\ll H^n$. We call the homogeneous
+case of this last assertion R. The height threshold may depend on $X,Y,b,S_0,\tau,\epsilon$
+but is uniform in the three integer vectors. We make no effectivity claim.
+
+\section{A filtration and a limiting plane}
+\label{sec:plane}
+The following construction uses $K$-valued sequences. Starting with finite
+lists of sequences $a,y,z$, enumerate all polynomials over $K$ in these
+lists. Successively choose infinite subsets on which the next polynomial
+is identically zero or everywhere nonzero, and take a diagonal subsequence.
+Modulo eventual equality, the generated ring is then a domain $\mathcal D$.
+Each nonzero element is eventually nonzero, also on every further
+subsequence. Write $M=\Fr(\mathcal D)$. Each of its elements admits
+evaluation on a tail. We require a common tail only for finitely many
+expressions at a time. Independence of finitely many elements over $K$
+survives extension of the coefficients to $k$ after embedding. Indeed
+expand the finitely many coefficients in a basis over the embedded $K$.
+
+Let $A(L,P)$ be the $K$-span of the evaluated monomials
+$y^\alpha z^\xi$ of total degrees $|\alpha|\le L,|\xi|\le P$.
+Let $d(L,P)$ denote its dimension.
+\begin{lemma}\label{lem:growth}
+For nonnegative integral increments $b,c$,
+\[
+ \frac{d(L+b,P+c)}{d(L,P)}
+ \le\frac{\binom{L+b+s}s}{\binom{L+s}s}
+     \frac{\binom{P+c+t}t}{\binom{P+t}t}.
+\]
+\end{lemma}
+\begin{proof}
+Fix $P$. At level $L$, adjoin a slack coordinate
+$\alpha_0=L-\sum_{i=1}^s\alpha_i$. Order the monomials
+lexicographically by exponent vectors with a fixed coordinate order
+and keep those outside the span of their predecessors. The kept
+monomials give a basis. Decreasing any positive $y$ coordinate of a
+kept monomial at level $L+1$ gives a kept monomial at level $L$,
+also for the slack coordinate. Indeed, multiply a dependence on
+earlier monomials at the lower level by the corresponding variable
+(or by $1$ for slack). This preserves the order and contradicts the
+choice at the higher level.
+
+Assign weight $\alpha_i$ to the decrease of coordinate $i$. Each upper
+monomial contributes $L+1$. A lower monomial with exponents $\beta$
+receives at most $\sum_{i=0}^s(\beta_i+1)=L+s+1$. Hence
+\[
+ (L+1)d(L+1,P)\le (L+s+1)d(L,P).
+\]
+Iterate $b$ times, then interchange the two groups and iterate $c$
+times. The products telescope to the displayed ratios, including
+the case of an empty group.
+\end{proof}
+
+Suppose $a$ is a nonzero integer vector sequence of length $d$.
+Fix positive degree increments $D,U$ and $\delta>0$. Start with
+$l_0=p_0=0$. For $i=0,\ldots,d-1$ choose $L_i\ge l_i,P_i\ge p_i$,
+and put $l_{i+1}=L_i+D,p_{i+1}=P_i+U$ so that
+\begin{equation}\label{eq:stages}
+ d(l_{i+1}+d l_i,p_{i+1}+d p_i)
+ \le (1+\delta)d(L_i,P_i).
+\end{equation}
+Bound each binomial ratio separately by $\sqrt{1+\delta}$. In particular
+all $l_i,L_i$ can be fixed using $s,D,d,\delta$ alone, before determining
+$t,U$ or the sequences. The letters $p_i$ in this construction are degree bounds.
+
+Define $A_i=A(l_i,p_i)$ and
+\[
+ \mathcal R_i=\{w\in A_i^{1\times d}:wa=0\},\qquad
+ U_i=\Span_M\mathcal R_i,\qquad T_i=\ker_M U_i .
+\]
+The descending chain of $T_i$ contains $a\ne0$. Some consecutive
+$T_i,T_{i+1}$ coincide, with common dimension $r\ge1$. Their annihilators
+also coincide. The relation spaces over $K$ can still grow. Choose
+$d-r$ rows in $\mathcal R_i$ forming an $M$-basis of $U_i$, and call
+the resulting matrix $W_0$. A nonvanishing maximal minor and the
+representations of a finite $K$-basis of $\mathcal R_{i+1}$ show that
+the two evaluated kernels coincide on a tail. Call this plane $T_\nu$.
+It is Galois invariant by construction, since $a$ is rational and all
+conjugate variables were included. A chart with specified identity
+rows has a unique basis matrix, hence is rational.
+
+More explicitly, in the evaluated $W_0$ choose $d-r$ columns
+with a minor of largest absolute value. Pass to a subsequence on
+which this choice is fixed and call the complementary set $B_0$.
+The minor is nonzero also over $M$. The kernel basis $C_M$ with
+identity rows on $B_0$ evaluates to $C_\nu$ on a tail. By Cramer's rule,
+the other entries are ratios of replacement minors to the chosen one
+up to sign, hence have absolute value at most one. This description
+includes $r=d$ with the empty minor equal to one. Extract
+$C_\nu\to C_*$ with $(C_*)_{B_0}=I_r$ and put
+$T=\operatorname{im}_{\R}C_*$. If $a_\nu/H\to a_*$, then
+$a_*\in T$ since $a_\nu=C_\nu(a_\nu)_{B_0}$. An identically zero
+coordinate gives a constant relation already at the first stage,
+so that coordinate vanishes on $T$.
+
+Put $A^-=A(L_i,P_i)$, $A^+=A_{i+1}$ and $d_\pm=\dim_K A^\pm$.
+\begin{lemma}\label{lem:bounds}
+For $V=\sum_j a_j A^+$ and $\ell=\dim_K V$,
+\begin{equation}\label{eq:bounds}
+ r d_-\le r d_+\le\ell\le(1+\delta)r d_- .
+\end{equation}
+For any coordinate basis $B$ on $T$ the $r$ blocks $a_j A^+$ for
+$j\in B$ give an injective map from $\bigoplus_{j\in B} A^+$.
+\end{lemma}
+\begin{proof}
+A relation supported on $B$ belongs to $\mathcal R_{i+1}$ and annihilates
+$C_M$. Since $(C_M)_B$ is invertible, every coefficient is zero.
+For the upper bound put $\Delta=\det W_{0,B^c}\ne0$. Solving the
+lower-degree equations after clearing this minor gives
+\[
+ \Delta V\subseteq\sum_{j\in B} a_j
+ A(l_{i+1}+(d-r)l_i,p_{i+1}+(d-r)p_i).
+\]
+Multiplication by $\Delta$ is injective. Use \eqref{eq:stages}.
+For $r=d$ use $\Delta=1$.
+\end{proof}
+We use $\Delta$ only to count dimensions. Choose a monomial basis of
+$A^+$, take all the indicated $B$ blocks and complete with generators
+$x_c=a_{j_c}u_c$ where $u_c$ is a monomial. The map
+\begin{equation}\label{eq:lift}
+ V\longrightarrow M^{1\times r},\qquad
+ \sum_j a_j u_j\longmapsto\sum_j u_j(C_M)_{j,*}
+\end{equation}
+is well defined on every presentation since its difference belongs to
+$\mathcal R_{i+1}$. It is injective by $a=C_M a_{B_0}$. We use the
+map to test rank. The input points for the subspace theorem retain the
+coordinates $x_c$ up to a common integer.
+\section{Retaining the leading coefficients}
+\label{sec:pivot}
+For any field $L/k$ the ring $\Omega\otimes_k L$ is a domain.
+Suppose two nonzero tensors have product zero. Their finitely many right
+coefficients generate a $k$-subalgebra $A$ of $L$. The product already
+vanishes over $A$ since tensoring an inclusion over a field preserves
+injectivity. In a $k$-basis on the left, choose one nonzero coefficient
+from each tensor. Their product survives in some residue field of $A$
+at a maximal ideal, since $A$ is a finitely generated domain over $k$
+and the intersection of its maximal ideals is zero. The residue field
+is $k$ by the weak Nullstellensatz \cite{Stacks}. Applying this specialization on the
+right leaves both tensors nonzero in $\Omega$, a contradiction.
+
+Put $\mathcal B=\Omega\otimes_k\C$ and $\mathcal L=\Fr(\mathcal B)$.
+Limits in $\mathcal B$ below are taken inside $P\otimes_k\C$ for a
+fixed finite-dimensional left $k$-space $P\subset\Omega$, by components
+in a basis of $P$. Products are continuous in this sense after adjoining
+the finitely many products of the chosen left basis elements.
+If $\omega\in\Omega\setminus k$, evaluation kills
+$\omega\otimes 1-1\otimes\omega$. This tensor is nonzero, as one sees
+by applying on the right a $k$-linear functional vanishing on $1$
+and nonzero on $\omega$.
+
+At a fixed infinite embedding, indicated by $v$, extend the coefficients
+of $A^-$ to $k$. Choose a basis in groups $\mathcal W_h$ and positive
+scales $s_h$ with $s_{h+1}=o(s_h)$, so that within group $h$ the limits
+$\ell_w=\lim w(\nu)/s_h$ are independent over $k$. Indeed, divide an
+initial basis by the pointwise maximum of its absolute values and extract a
+convergent subsequence. Choose a basis of a complement to the kernel of the
+nonzero limit map over $k$. Recurse in the kernel. Its next maximum
+is $o(s_1)$ and is eventually positive whenever the kernel is nonzero.
+The dimensions decrease at each stage.
+
+\begin{lemma}[Column selection]\label{lem:pivot}
+Take an $r$ by $d$ matrix $P_\nu$ with entries given by fixed sums
+$\sum_\alpha c_\alpha f_\alpha^v(\nu)$ where $c_\alpha\in\Omega$ and
+$f_\alpha\in A(D,U)$. Replace multiplication by tensor product in these
+sums to form $\mathbf P_\nu$. Assume that for complex $b_\nu\ne0$,
+\[
+ \frac{\mathbf P_\nu}{1\otimes b_\nu}\longrightarrow P^\circ,\qquad
+ \det(P^\circ(1\otimes C_*))\ne0 .
+\]
+The $r d_-$ evaluations $w(P_\nu a_\nu)_i$ can be expressed as fixed
+$\Omega$-linear forms on $x^v$. They can replace $r d_-$ distinct coordinate
+forms to give an invertible system. Each replacement from group $h$
+can be assigned to a replaced column $c$ satisfying
+$|u_c^v|\gg |b_\nu|s_h$, on a common subsequence.
+This includes the case $d=r=1$, $a_1=C_\nu=1$, $V=A^+$.
+\end{lemma}
+\begin{proof}
+Expand $w f_\alpha^v$ in the embedded $A^+$ over $k$, and then expand
+the products with $a_j$ in the embedded $V$. Only then multiply by the
+left coefficient $c_\alpha$. The resulting coefficient matrix $Q$ is
+fixed over $\Omega$. Formula \eqref{eq:lift} gives an equality in
+$\mathcal B^{1\times r}$,
+\begin{equation}\label{eq:tensor}
+ \sum_c Q_{iw,c}\otimes\bigl(u_c^v (C_\nu)_{j_c,*}\bigr)
+   =(1\otimes w)\,(\mathbf P_\nu)_{i,*}(1\otimes C_\nu).
+\end{equation}
+For each pair $h,c$, pass to a subsequence on which either
+$|b_\nu|s_h=O(|u_c^v|)$ or $|u_c^v|=o(|b_\nu|s_h)$.
+Indeed, failure of the second estimate gives a fixed positive lower
+bound for the ratio along some subsequence. There are only finitely
+many pairs. Let $D_h$ be the set of columns in the first case.
+These sets are nested increasingly since the scales decrease.
+
+All rows through group $h$ have full row rank on $D_h$. Otherwise take
+a fixed nonzero vector $(\rho_{iw})$ over $\Omega$ in their left kernel
+there. Let $g\le h$ be its first active group. Multiply \eqref{eq:tensor}
+by $\rho_{iw}\otimes1$, sum, and divide by $1\otimes(b_\nu s_g)$.
+The allowed columns disappear exactly. For the remaining columns the
+normalized terms tend to zero, since $C_\nu$ is bounded. The right side
+tends to
+\[
+ (\gamma_i)_{i=1}^r P^\circ(1\otimes C_*),\qquad
+ \gamma_i=\sum_{w\in\mathcal W_g}\rho_{iw}\otimes\ell_w .
+\]
+At least one $\gamma_i$ is nonzero by independence over $k$. The
+displayed row would therefore be nonzero over $\mathcal L$, contradicting
+the zero limit of the left side of \eqref{eq:tensor}.
+
+As groups are added the columns already selected remain independent.
+Extend them inside $D_h$ up to the current row count. Pair the newly
+chosen columns bijectively with the new rows. The final minor is nonzero,
+so retaining the complementary coordinate rows completes the system.
+\end{proof}
+
+\paragraph{Costs of the monomial coordinates.}
+Suppose $h(y_i)\le\eta N$, with $z$ as in Definition~\ref{def:E}.
+For fixed degrees $L',P'$ there is a common positive integer $D'$ clearing
+the denominators outside $S$ of all the corresponding monomials $u$,
+such that for each nonzero one
+\begin{equation}\label{eq:cost}
+ \sum_{v\in S}d_v\log|D'u|_v
+ \le C_0 L'\eta N+o(N),\qquad C_0=[K:\Q]s+1 .
+\end{equation}
+For $w\in K$ choose a positive integer clearing $w$ with logarithm at
+most $[K:\Q]h(w)$, for example the norm of its denominator ideal.
+Use the product of such integers for the $y_i$ to power $L'$ and for
+the small-height $z_j$ to power $P'$. The latter cost is $o(N)$.
+The $S$-unit contribution to the sum is exactly zero. The remaining
+$y$ monomial has height at most $L'\eta N$. This proves
+\eqref{eq:cost}. For any fixed family the projective height of the
+nonzero vector of these coordinates, also after multiplying each by
+an integer of size at most $e^N$, is $O(N)$ by summing affine heights.
+The constant here may depend on $t,P'$ and the unit height bounds.
+
+\section{A scalar estimate and separation}
+\label{sec:sep}
+\begin{lemma}\label{lem:scalar}
+Fix a Galois number field $K$, a finite set $S$ as above,
+the number of $y$ variables, a degree bound $D_1\ge0$ and
+$\theta>0$. There is $\eta_0>0$ with the following property. For fixed
+$P_\nu=\sum_\alpha c_\alpha f_\alpha(y,z)$, with $c_\alpha\in\Omega$,
+$f_\alpha$ over $K$ of $y$-degree at most $D_1$, take
+$h(y_i)\le\eta_0 N$ and $z$ as in Definition~\ref{def:E}. For no sequence
+$N\to\infty$ and $b_\nu\in\C^\times$ can the two conditions below hold simultaneously.
+\begin{equation}\label{eq:scalar}
+ \sum_\alpha c_\alpha\otimes(f_\alpha/b_\nu)\longrightarrow P^\circ\ne0,
+ \qquad |P_\nu|\le |b_\nu|e^{-\theta N}.
+\end{equation}
+The threshold $\eta_0$ is independent of the fixed number and degrees
+of the $z$ variables, their height constants and the coefficients.
+\end{lemma}
+\begin{proof}
+Adjoin all conjugates of the $y$ variables and use $s$ for the
+resulting number of variables. In particular $s$ is already known when
+we choose $\eta_0$. Choose $L$ so the first binomial ratio of Lemma~\ref{lem:growth}
+for increment $D_1$ is at most $\sqrt2$. Choose
+$2C_0(L+D_1)\eta_0<\theta/2$. Only now introduce the $z$ variables,
+adjoin their conjugates and take a common bound $U_1$ for the second
+degrees. Choose $P$ to obtain the same ratio in the second group with
+increment $U_1$.
+Use the diagonal extraction of Section~\ref{sec:plane} and take
+$A^-=A(L,P)$, $V=A^+=A(L+D_1,P+U_1)$, so $d_+\le2d_-$.
+Apply Lemma~\ref{lem:pivot} with $a_1=C_\nu=1$. At each infinite
+place use the inverse conjugation described after \eqref{eq:approx}.
+The same numerical and formal limits are obtained. Take a common
+subsequence over the finitely many places.
+
+Each replaced row is bounded by a constant times $|u_c^v|e^{-\theta N}$.
+Use the monomial basis multiplied by $D'$ as input. By \eqref{eq:cost}
+the logarithm of the product divided by $N$ is at most
+$d_+ C_0(L+D_1)\eta_0-d_-\theta+o(1)$, since the infinite weights
+sum to one. This is eventually bounded above by a negative constant.
+Equivalently, the product is bounded by an exponential with
+a strictly negative rate, an inequality that also covers the value zero.
+Lemma~\ref{lem:st} contradicts independence on every subsequence
+after cancellation of the common positive integer.
+\end{proof}
+
+\begin{theorem}[Separation]\label{thm:sep}
+The multiplication map $\Omega\otimes_k E\longrightarrow\C$ is injective.
+Moreover $F\otimes_E\bar E\to\C$ is injective, and $F\cap\bar E=E$.
+\end{theorem}
+\begin{proof}
+Suppose a nonzero $\sum_i c_i\otimes u_i$ evaluates to zero. The
+inclusion $E\subset\C$ remains injective after tensoring with $\Omega$
+over $k$, so this tensor is still nonzero in $\mathcal B$. Apply the
+simultaneous approximation property to $(u_i)$ and fix its initial
+data $K,S,s,D,C$ with $C>0$. Take $\eta_0$ from
+Lemma~\ref{lem:scalar} with $\theta=1$ and $D_1=D$.
+Choose $\sigma=\min(1,\eta_0/C)$, then $A=2$. On an infinite
+subsequence the same polynomial tuple works. With
+$P_\nu=\sum_i c_iG_i$ and $b_\nu=D_0$, the formal limit is
+$\sum_i c_i\otimes u_i$, whereas
+$|P_\nu|/|b_\nu|\le e^{-2N}\sum_i|c_i|\le e^{-N}$
+eventually. This contradicts the scalar estimate.
+
+The image of the multiplication map is $E[\Omega]$, with fraction
+field $F$. Let $L$ be any extension of $E$. Base change identifies
+\[
+ L\otimes_E E[\Omega]\simeq \Omega\otimes_k L,\qquad
+ l\otimes(e\omega)\longmapsto\omega\otimes el .
+\]
+The ring on the right is a domain by Section~\ref{sec:pivot}. Since
+extension of scalars over $E$ preserves injections, the nonzero
+elements of $E[\Omega]$ remain nonzero there. Localizing gives an
+embedding
+\[
+ L\otimes_E F\ \hookrightarrow\ \Fr(\Omega\otimes_k L).
+\]
+For $L=\bar E$ the source is algebraic over $F$, hence a field. Its
+unital evaluation into $\C$ is injective. Linear disjointness gives
+$F\cap\bar E=E$.
+\end{proof}
+
+For $L=\C$ write $x^\sharp$ for the image of $1\otimes x$ under
+this embedding. Explicitly, $F\to\mathcal L$ sends each
+$\omega\in\Omega$ to $\omega\otimes1$ and $e\in E$ to $1\otimes e$.
+The ordinary real or complex coordinates of planes enter through the
+other factor of $\C\otimes_E F$, so $z\in\C$ in those coordinates
+goes to $1\otimes z$.
+\section{Two constraints on a single plane}
+\label{sec:W}
+Let $a_\nu\in\Z^d$ with $H=\|a_\nu\|_\infty\to\infty$,
+$a_\nu/H\to a_*\ne0$. Fix the zero pattern and assume that for
+nonzero coordinates the following limits exist.
+\[
+ t_j=\lim\frac{\log|a_{\nu,j}|}{\log H},\qquad
+ \beta_j=\lim\frac{\log(a_{\nu,j})_{\out}}{\log H}.
+\]
+Use $t_j=\beta_j=0$ for zero coordinates. These conventions give
+$0\le\beta_j\le t_j\le1$. For finitely many fixed forms $L_i$ over $F$
+assume $|L_i(a_\nu)|\le H^{1-\lambda_i+o(1)}$ with finite
+$\lambda_i\ge0$. Give coordinate rows $e_j$ weight $1-t_j$.
+
+\begin{theorem}[Relative weight and rank bounds]\label{thm:W}
+There is a real plane $T$ of dimension $r\ge1$ containing $a_*$ on which
+each identically zero coordinate vanishes. Whenever $L_i^\sharp$ for
+$i\in I$ and $e_j$ for $j\in J$ restrict to a basis on $T$ over $\mathcal L$,
+and $B$ is any coordinate basis on $T$, one has
+\begin{equation}\tag{W}\label{eq:W}
+ \sum_{i\in I}\lambda_i+\sum_{j\in J}(1-t_j)
+       +\sum_{j\in B}(t_j-\beta_j)\le r .
+\end{equation}
+On that same plane,
+\begin{equation}\tag{W+}\label{eq:Wp}
+ \rk_{\mathcal L}\bigl(\{L_i^\sharp|_T:\lambda_i>0\}
+             \cup\{e_j|_T:t_j<1\}\bigr)<r .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Include the coordinate forms in our list. Multiply all forms by a
+common nonzero denominator in $E[\Omega]$ to express their coefficients
+as finite sums of products from $\Omega$ and $E$. This fixed scaling
+preserves the weights and the formal ranks. In what follows $L$ denotes
+selected rows after scaling. Approximate all right coefficients simultaneously with
+$N=\lceil\log H\rceil$ and $A$ larger than all weights by at least two.
+
+Take the least positive excess $\xi$ of the left side of \eqref{eq:W}
+over $r$ among the finitely many possible lists, ignoring independence.
+Let $\lambda_0$ be the least positive weight, including coordinates.
+Use one for an empty minimum in either definition. In particular,
+with no positive weight, \eqref{eq:Wp} holds since $r\ge1$.
+Choose $\delta>0$ with $d\delta<\xi/4$.
+We may enlarge degree bounds to be positive. Fix all the $y$ stages of
+Section~\ref{sec:plane}, and set $L_{\max}=l_d$. Obtain $\eta_0$ from
+Lemma~\ref{lem:scalar} at $D_1=d(D+L_{\max})$, $\theta=\lambda_0/2$.
+Choose $\eta=C\sigma\le\eta_0$ so small that
+\begin{equation}\label{eq:budget}
+ d\big((1+\delta)(1+C_0L_{\max}\eta)-1\big)<\xi/2 .
+\end{equation}
+Now fix $t,U$, the remaining stages and a subsequence with one polynomial
+tuple. Construct $T$ as in Section~\ref{sec:plane} before choosing any
+violating basis.
+
+\paragraph{Proof of \eqref{eq:W}.}
+Suppose a violation exists. Assemble the $r$ chosen rows in $L$,
+including the selected coordinate rows. At each infinite place form
+$P_\nu$ by replacing right coefficients by the approximations, then
+clearing their common denominator $D_\nu$, also on coordinate rows.
+Inverse conjugation gives at each place
+\[
+ \mathbf P_\nu/(1\otimes D_\nu)\to L^\sharp,\qquad
+ P_\nu/D_\nu=L+O(e^{-AN}).
+\]
+Lemma~\ref{lem:pivot} applies to the basis containing the $B$ blocks.
+The error after applying to $a_\nu$ is $O(He^{-AN})$. A replaced row
+of weight $\lambda$ paired with column $c$ has absolute value at most
+\[
+ O(s_h|D_\nu| H^{1-\lambda+o(1)})
+   \ll |u_c^v| H^{1-\lambda+o(1)} .
+\]
+Compare with $H|u_c^v|$, even for a small integer coordinate.
+Each infinite place uses the same input $D'x$ and its own fixed
+invertible forms. At finite places use coordinates. Each $j\in B$
+occurs in $d_+$ columns. The sum of its weighted logarithmic contributions
+at primes in $S_0$ in one column is
+$-(t_j-\beta_j)N+o(N)$. Other integer contributions there are nonpositive.
+
+If the product is nonzero, its logarithm divided by $N$ is bounded above by
+\[
+ \ell(1+C_0L_{\max}\eta)
+ -d_-\left(\sum_{i\in I}\lambda_i+\sum_{j\in J}(1-t_j)\right)
+ -d_+\sum_{j\in B}(t_j-\beta_j)+o(1).
+\]
+By \eqref{eq:bounds}, \eqref{eq:budget} and the excess, this is at most
+$-d_-\xi/2+o(1)$. The resulting exponential bound also holds when
+the product is zero. Lemma~\ref{lem:st} contradicts basis independence.
+The argument never requires $J\subseteq B$.
+
+\paragraph{Proof of \eqref{eq:Wp}.}
+If the rank were full, take $r$ independent rows of positive weight.
+Use the preceding $L,P_\nu,D_\nu$ at the distinguished embedding, now
+with those rows. In the notation of Section~\ref{sec:plane} form
+\[
+ G_\nu=\det\begin{pmatrix}P_\nu\\W_0(\nu)\end{pmatrix},\qquad
+ b_\nu=\varepsilon_{B_0}D_\nu^r\det W_{0,B_0^c}(\nu),
+\]
+where $\varepsilon_{B_0}$ is the sign of the permutation ordering the
+columns as $B_0,B_0^c$. An empty minor is one. In this order write
+$W_0(\nu)=[W_f\mid W_p]$. The normalized chart is the vertical
+stack of $I_r$ and $-W_p^{-1}W_f$. Subtracting a multiple of the
+lower block of rows from the upper block replaces the upper left
+block by $P_\nu C_\nu$ and the upper right by zero. Taking determinants
+and using $\varepsilon_{B_0}^{-1}=\varepsilon_{B_0}$ gives
+\begin{equation}\label{eq:block}
+ G_\nu/b_\nu=\det((P_\nu/D_\nu)C_\nu).
+\end{equation}
+The same identity holds in $\mathcal B$ with $\mathbf P_\nu$ and the
+entries of $W_0,C_\nu,D_\nu$ placed on the right. Its formal limit is
+$\det(L^\sharp(1\otimes C_*))\ne0$.
+
+Numerically $M_\nu=(P_\nu/D_\nu)C_\nu$ is bounded, while
+$v_\nu=(a_\nu)_{B_0}/H$ satisfies $\|v_\nu\|_\infty\ge1/r$ and
+$\|M_\nu v_\nu\|_\infty\le H^{-\lambda_0+o(1)}$. Multiply by the bounded
+adjugate to get $|G_\nu/b_\nu|\le e^{-\lambda_0 N/2}$ eventually.
+The chosen relations are fixed polynomials in $y,z$. Thus $G_\nu$
+contains no integer vector variable. Its $y$-degree is at most
+$rD+(d-r)l_i\le D_1$, and its $z$-degree is fixed.
+Lemma~\ref{lem:scalar} now supplies the contradiction, regardless of the
+size of $b_\nu$.
+\end{proof}
+
+The conclusion concerns a limit of moving planes. Requiring the
+original points to lie in finitely many fixed proper subspaces for all
+coefficient systems over $F$ would already fail for $\Lambda\in E$.
+With $q_j=10^{j!}$ and $p_j=q_j\sum_{i\le j}10^{-i!}$,
+$0<q_j|q_j\Lambda-p_j|<2q_j^{1-j}$ and the ratios $p_j/q_j$
+strictly increase. Thus each proper real subspace of $\R^2$ meets
+at most one of the points, while $q_j|q_j\Lambda-p_j|<q_j^{-1}$
+for all sufficiently large $j$. These approximants also rule out R
+for the single coefficient $\Lambda$. Mere transcendence over $\Q$
+would be insufficient.
+
+\section{From ranks to products}
+\label{sec:R}
+\begin{lemma}\label{lem:transfer}
+Under \eqref{eq:r0}, $D_X^\sharp$ restricted to any right complex
+$u$-plane has rank $\min(u,n)$. Each nonempty row submatrix of $X$
+also satisfies the corresponding condition.
+\end{lemma}
+\begin{proof}
+First take $u=n$. Let $C$ be a complex basis matrix with $n$
+columns and let $A$ be the $\bar E$-algebra generated by its entries.
+Fix a nonzero $n$-row minor of $C$. The specialization argument in
+Section~\ref{sec:pivot}, now over $\bar E$, gives a map
+$\sigma:A\to\bar E$ preserving this minor's nonvanishing.
+The formal product has its determinant in
+\[
+ A\otimes_E F\ \hookrightarrow\ \C\otimes_E F\
+    \hookrightarrow\ \mathcal L.
+\]
+Indeed the matrix entries of $C$ lie in the first factor, and those
+of $D_X$ in the second. Both arrows are injective by flatness over
+$E$ and the localization argument in Section~\ref{sec:sep}.
+If the determinant vanished formally, applying
+$a\otimes f\mapsto\sigma(a)f$ would give
+$\det(D_X\sigma(C))=0$, contrary to \eqref{eq:r0}.
+For $u<n$, extend the basis to $n$ independent columns. For $u>n$,
+retain any $n$ basis columns. These two operations give the claimed
+rank in the remaining dimensions.
+
+For a subset of $b'$ rows, take a test matrix $C'$ for the smaller
+system and insert zero rows in the missing numerator positions.
+Append the missing numerator axes. The columns remain independent
+by restriction to the original coordinates followed by the new ones.
+Ordering the rows of $X$ with the chosen subset first gives a
+block lower triangular product with diagonal blocks
+$D_{X_I} C'$ and $-I_{n-b'}$. Hence its nonvanishing determinant
+forces $\det(D_{X_I} C')\ne0$.
+\end{proof}
+
+\begin{lemma}\label{lem:add}
+Take $b'$ positive-weight rows in Theorem~\ref{thm:W} and let
+$T^0=T\cap\bigcap_{t_j<1}\ker e_j$, of dimension $u$.
+If the selected rows on $T^0$ have rank $\min(u,b')$, then
+$u>b'$ and $\sum_{i=1}^{b'}\lambda_i\le\sum_{j=1}^d\beta_j$.
+\end{lemma}
+\begin{proof}
+Choose a basis $J_0$ for the span on $T$ of the coordinates with $t_j<1$.
+The joint rank is $r-u+\min(u,b')$, strictly less than $r$ by
+\eqref{eq:Wp}. Hence $u>b'$. The rows and $J_0$ are independent.
+Extend them by coordinates to a basis, writing $J$ for the coordinates
+used, including $J_0$. Extend $J$ alone to a coordinate basis $B$.
+Every member of $B\setminus J_0$ has $t_j=1$. By \eqref{eq:W},
+\[
+ \sum_i\lambda_i
+ \le r-\sum_{j\in B}(1-t_j)-\sum_{j\in B}(t_j-\beta_j)
+ =\sum_{j\in B}\beta_j\le\sum_j\beta_j .
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:R}]
+Decreasing $\epsilon$ strengthens the assertion for $H\ge1$.
+Suppose there are violations with $H\to\infty$ and $0<\epsilon<1$.
+Absorb $b$ by adjoining a coordinate $1$ to $h$. Put
+$\rho=\epsilon/(2n)$ and fix along a subsequence the set $I$ of errors
+$E_i=(Xq+Yh-p)_i$ of size $<H^{1-\rho}$. All other factors
+$(p_i)_{\out}|E_i|$ are at least $H^{1-\rho}$. Consequently $b'=|I|>0$
+and
+\[
+ \PO(q)\PO(h)\PO(p_I)\prod_{i\in I}|E_i|<H^{b'-\epsilon/2}.
+\]
+Take $a=(q,h,p_I)$ of length $d$. For $i\in I$ we have
+$|p_i|\le |(Xq+Yh)_i|+|E_i|=O(H)$. This is where the restriction
+to $I$ matters. It gives $\widehat H=\|a\|_\infty\asymp H$.
+Extract the limits in Theorem~\ref{thm:W}, and the row weights
+\[
+ \lambda_i=\lim\min\{d+2,\log(\widehat H/|E_i|)/\log\widehat H\},
+\]
+assigning $d+2$ to a zero error. Each is at least $\rho$.
+Their sum exceeds $\sum_j\beta_j$. If a weight reaches the cap, use
+$\sum_j\beta_j\le d$. Otherwise no truncation is active on a tail.
+Taking logarithms of the strict product bound and using
+$\log H/\log\widehat H\to1$ gives
+$\sum_i\lambda_i\ge\sum_j\beta_j+\epsilon/2$.
+All coordinates of $h$ vanish on $T^0$ because the corresponding exponents
+satisfy $t_j\le1-\tau<1$. Thus the restrictions of the error rows are
+those of $[X_I^\sharp\mid-I_{b'}]$. Lemmas~\ref{lem:transfer} and
+\ref{lem:add} contradict the strict excess.
+\end{proof}
+\section{Examples and sharpness}
+\label{sec:sharp}
+\begin{corollary}[Remainder matrices]\label{cor:wr}
+Let $x\in(F\cap\R)\setminus E$. Number the rows and columns from
+zero. Let $X_{ij}(x)$ be the coefficient of $Z^i$ in the remainder
+of $Z^{n+j}$ modulo $(Z-x)^n$. Theorem~\ref{thm:R} applies to
+$X(x)+U$ for every $U\in M_{n,m}(E\cap\R)$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:sep}, $x$ is transcendental over $\bar E$.
+The map $D_X$ takes the remainder of
+$\sum_j q_j Z^{n+j}-\sum_i p_i Z^i$. On any $n$ independent
+polynomials $P_j$ over $\bar E$, invertibility is equivalent to
+nonvanishing at $x$ of
+$\det(P_j^{(i)}(Z)/i!)_{0\le i<n,\,1\le j\le n}$.
+To prove this, first show that the polynomial determinant itself
+is nonzero. Otherwise there is a nonzero vector of polynomial
+coefficients $a_j$ such that
+$\sum_j a_jP_j^{(i)}=0$ for $0\le i<n$. We argue by induction on
+the number of columns. Fix $j$ with $a_j\ne0$. Differentiation and
+subtraction of the next relation show that $(a'_l)_l$ is also a
+relation for the first $n-1$ rows. Therefore
+$(a_ja'_l-a'_ja_l)_l$ is such a relation with zero $j$-th component.
+Induction on the remaining independent polynomials makes it zero.
+Since $a_j\ne0$, the derivative vector is then a relation for all
+$n$ rows. Repeated differentiation up to the largest coefficient
+degree yields a nonzero constant relation in characteristic zero,
+a contradiction. The empty set initializes the induction. Evaluation
+at $x$ preserves nonvanishing by transcendence. The shift $U$ is
+absorbed by the invertible change $p\mapsto p-Uq$ over $\bar E$.
+\end{proof}
+
+For $\Lambda$, fix $\sigma,A$ and, for sufficiently large $N$, take
+$j$ maximal with $j!\le\sigma N$. Put
+$y=\sum_{i=1}^j10^{-i!}$. Its denominator divides $10^{j!}$ and
+$0<y<1$, so $h(y)\le(\log 10)\sigma N$. Since $j\to\infty$,
+\[
+ (j+2)!>(j+2)\sigma N>(A+2)N
+\]
+eventually. If $(j+1)!\le(A+2)N$, take $z=10^{-(j+1)!}$ and use
+$y+z$. Otherwise take $z=1$ and use $y$. In both cases $z$ is a
+$\{2,5\}$-unit of height at most $(A+2)N\log 10$, and the
+omitted tail is at most $2\cdot10^{-(A+2)N}\le e^{-AN}$ on a tail.
+This proves $\Lambda\in E$ with one variable of each kind and both
+degree bounds equal to one.
+
+Since $\exp(\pi i)=-1$, the logarithm membership result of \cite{CP}
+places $\pi i$ in $\PP$. Divide by $i\in k^\times$. The transcendence
+of $\pi$ and Theorem~\ref{thm:sep} give $\pi\notin E$ for $\Omega=\PP$.
+Thus $\pi+\Lambda\in F\setminus E$. Taking $n=m=2$ and expanding
+the two remainders gives \eqref{eq:explicit}.
+
+\begin{corollary}\label{cor:power}
+For real $x\in F\setminus E$ and every $d\ge1$ we have $w_d(x)=d$.
+Here $w_d(x)$ is the supremum of those real $w$ for which
+$0<|P(x)|\le\HT(P)^{-w}$ holds for $P\in\Z[Z]$ of degree at most $d$
+and arbitrarily large height $\HT(P)$, the largest absolute value
+of a coefficient, including the constant term.
+\end{corollary}
+\begin{proof}
+Take one row $(x,\ldots,x^d)$, satisfying \eqref{eq:r0} by transcendence
+over $\bar E$, and $S_0$ empty. For $|\sum q_j x^j-p|\le1$ the
+absolute constant coefficient is $O_x(1+\|q\|_\infty)$ with $d$ fixed.
+Theorem~\ref{thm:R} gives the lower bound $\HT(P)^{-d-\epsilon}$
+for large coefficient height, absorbing constants with half the
+exponent margin. Constant polynomials are immediate.
+Pigeonholing the fractional parts of $\sum q_jx^j$ for
+$0\le q_j\le Q$ yields a nonzero difference with error at most
+$Q^{-d}$ and height $O_{x,d}(Q)$. No such difference is an exact
+zero, so heights are unbounded. This proves the reverse bound for the
+supremum defining $w_d$.
+\end{proof}
+
+\paragraph{Optimal powers.}
+With $S_0=\varnothing$, $b=0$ and no extra parameters,
+put $Q=L^n$ and pigeonhole the $(Q+1)^m$ fractional vectors
+$Xq$ into the $L^{mn}$ equal boxes obtained by splitting each
+coordinate of the unit cube into $L^m$ intervals. The differences
+give a nonzero $q$ with $H\le Q$ and
+$0<|X_iq-p_i|<L^{-m}\le H^{-m/n}$ for every $i$. Indeed
+Lemma~\ref{lem:transfer} applied to one row excludes exact equality.
+Bounded $H$ would leave only finitely many possible pairs $(q,p)$,
+so $H\to\infty$. The entire left side of \eqref{eq:rpp} is $O(H^n)$,
+while \eqref{eq:rpp} gives $\PO(q)\PO(p)\ge H^{m+n-o(1)}$.
+Every individual numerator and denominator factor is $O(H)$, hence
+$H^{1+o(1)}$ on this sequence. In particular, for any $\eta>0$ and
+$c<1$, the same pairs eventually give a product below $H^{n+\eta}$
+and, after raising any one such factor to the power $c$, a product
+below $H^{n-(1-c)/4}$. For the latter bound use a factor of size
+at least $H^{1/2}$ and absorb the fixed constant. This proves
+sharpness of the powers. We do not address a constant lower bound
+after division by $H^n$.
+
+Even the cost of $h$ cannot generally be omitted. Take $X=(x)$,
+$Y=(x^2)$ as in Corollary~\ref{cor:wr}, with zero shift and no primes.
+Pigeonholing the pairs $0\le q\le L^3$, $0\le h\le L$ yields differences
+$(q,h)\ne(0,0)$ within the same absolute bounds and error
+$|xq+x^2h-p|\le L^{-4}$. Put $M=\max(|q|,|h|)$. Transcendence implies
+$M\to\infty$. Apply R+ to the two-column row $(x,x^2)$ with
+$\epsilon=1/4$. Then $M^{3/4}\ll M^3 L^{-4}$, hence $M\gg L^{16/9}$.
+Eventually $M=H=|q|$ and $|h|\le H^{2/3}$. Reducing the exponent on
+$\max(1,|h|)$ to $0\le c<1$ bounds the modified product above by
+$O(H^2 L^{-4+c})=O(H^{1-(1-c)/3})$. Thus the modified bound fails for every
+$0<\epsilon<(1-c)/3$. Allowing $\tau=0$ without
+restricting $Y$ would permit $Y=-X,h=q,p=b=0$.
+
+\section{What each hypothesis contributes}
+\label{sec:boundary}
+\paragraph{An independent route to R.}
+The homogeneous nearest-integer assertion R already follows from
+\eqref{eq:W} alone. On a sequence of violations, take nearest integers
+$p$ and use $a=(q,p)$ with $\widehat H=\|a\|_\infty\asymp H$.
+Extract error exponents
+$e_i=\lim\min(m+n+1,-\log |X_iq-p_i|/\log\widehat H)$, capping
+zero errors as before. Then $\sum_i e_i>\sum_{j\le m}\beta_j$.
+Use row weights $1+e_i$. If $r\le n$, a row with $e_i>0$ is nonzero
+on $T$ by the one-row case of Lemma~\ref{lem:transfer}, since the
+$q$ part of $a_*$ is nonzero. Extend it to $r$ independent error rows.
+Their weights alone contradict \eqref{eq:W}.
+If $r>n$, all $n$ error rows are independent on $T$ by
+Lemma~\ref{lem:transfer}. They and the $q$ coordinates span the
+dual of $T$ over $\mathcal L$, since each numerator coordinate is
+a linear combination of these rows. Extend the error rows to a
+basis by $r-n$ of the $q$ coordinates, indexed by $J$. The real
+coordinate rows indexed by $J$ are independent, so extend $J$ to
+a coordinate basis $B$. The left side of \eqref{eq:W}
+is at least $n+\sum_i e_i+\sum_{j\in J}(1-\beta_j)>r$.
+
+\paragraph{The field of shifts.}
+For an irrational real $x$ as in Corollary~\ref{cor:wr},
+the conclusion cannot hold for every real shift. Start with $q_1\ge2$
+and $p_1=0$. Choose integers $r_j>0,m_j$ with
+$|r_jx-m_j|<2^{-j}q_j^{-j}$ by elementary approximation.
+Set $q_{j+1}=q_j+r_j$ and $p_{j+1}=p_j+m_j$.
+Then $q_jx-p_j$ converges to a real $c$ with
+$|q_jx-p_j-c|\le 2^{1-j}q_j^{-j}$. Since $p_j=O(q_j)$,
+the product $\max(1,|q_j|)\max(1,|p_j|)|xq_j-c-p_j|$ is eventually
+below one. Taking $\epsilon=1$ in R+ shows that $b=-c$ lies outside
+$F$. Thus even with no primes removed the restriction on shifts matters.
+
+\paragraph{Explicit uniform family.}
+For $x=\pi+\Lambda$ the entries in Corollary~\ref{cor:wr} are
+\[
+ X_{ij}=\sum_{l=i}^{n-1}\binom{n+j}{l}\binom{l}{i}
+                  (-1)^{l-i}x^{n+j-i}.
+\]
+This follows by expanding the Taylor polynomial of $Z^{n+j}$ at $x$
+through order $n-1$. In particular \eqref{eq:rpp} holds with $Y,b$
+given by arbitrary fixed rational polynomials in $x$, uniformly over
+the indicated integer variables. This is a self-contained numerical
+specialization of the matrix assertion. The height threshold may depend
+on the chosen polynomials.
+
+\paragraph{Formalization.}
+The \href{https://github.com/ixixi/relative-subspace-approximation}
+{accompanying repository} contains the Lean sources, a correspondence
+between statements and declarations, and the inputs used from
+\cite{CP}. The theorem for a general field $\Omega$ assumes
+$\mathrm{ST}(\Omega)$. The separate specialization to $\PP$ provides
+that input and is the one used for \eqref{eq:explicit}.
+The independent comparison statement in the repository covers
+the explicit uniform family above. The file \texttt{checks/claims.tsv}
+maps the general theorems, intermediate steps and sharpness examples
+to their Lean declarations.
+
+\paragraph{Research and preparation.}
+Yuri Odagiri supplied the source material and commissioned the
+development, formalization and review. OpenAI Codex agents using GPT-6
+developed proofs from that material, implemented and checked the Lean
+formalization, adapted the upstream library to Lean 4.35.0 and revised
+and proofread the English manuscript.
+\begin{thebibliography}{99}
+\bibitem{BKM} V. Beresnevich, D. Kleinbock and G. Margulis,
+\href{https://arxiv.org/abs/1302.6560v2}{Non-planarity and metric
+Diophantine approximation for systems of linear forms},
+arXiv:1302.6560v2.
+\bibitem{BdS} E. Breuillard and N. de Saxc\'e,
+\href{https://arxiv.org/abs/2101.04055v2}{A subspace theorem for manifolds},
+arXiv:2101.04055v2.
+\bibitem{Darling} M. Darling,
+\href{https://hexagonmath.org/pdf/2612.02173v1}{From curve periods to
+two-sided finite-prime digit bounds}, Hexagon 2612.02173v1.
+\bibitem{EF} J.-H. Evertse and R. G. Ferretti,
+\href{https://arxiv.org/abs/1008.2340v1}{A further improvement of the
+quantitative Subspace Theorem}, arXiv:1008.2340v1.
+\bibitem{GW} N. Grieve and J. T.-Y. Wang,
+\href{https://arxiv.org/abs/1902.09109v2}{Greatest common divisors
+with moving targets and consequences for linear recurrence sequences},
+arXiv:1902.09109v2.
+\bibitem{Krisman} S. Krisman,
+\href{https://hexagonmath.org/pdf/2612.01588v1}{Lacunary series are
+transcendental over the field of curve periods}, Hexagon 2612.01588v1.
+\bibitem{Long} C. D. Long,
+\href{https://hexagonmath.org/pdf/2612.05973v1}{Linear disjointness of
+$E$-values and Mahler values}, Hexagon 2612.05973v1.
+\bibitem{LongClass} C. D. Long,
+\href{https://hexagonmath.org/pdf/2612.06250v1}{Mahler's classification
+in the algebraic closure of the field of $E$-values and Mahler values},
+Hexagon 2612.06250v1.
+\bibitem{CP} OpenAI, \linkup{CurvePeriods/PolynomialApproximation.lean}
+{Projective subspace theorem for curve periods}, Lean source at
+revision \texttt{0364b3e06d1c}. The declaration is
+\texttt{curve\_period\_subspace\_theorem}. See also
+\linkup{Curves/PeriodDefs.lean}{the field definition} and
+\linkup{Curves/PeriodBasic.lean}{membership of logarithms and $\pi$}.
+\bibitem{Stacks} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/00FV}{Hilbert Nullstellensatz},
+Tag 00FV.
+\end{thebibliography}
+\end{document}

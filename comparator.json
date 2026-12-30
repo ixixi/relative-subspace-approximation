@@ -1,0 +1,12 @@
+{
+  "challenge_module": "OrbitReview.Challenge",
+  "solution_module": "OrbitReview.Solution",
+  "theorem_names": [
+    "OrbitReview.wronskian_perturbed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,24 +1,62 @@
-# Relative subspace approximation
+# A relative subspace theorem and sharp multiplicative approximation with sparse perturbations
 
-The Lean library proves separation of the field of curve periods from a field of complex numbers with controlled algebraic approximations. The main interface is [OrbitProof.Library](OrbitProof/Library.lean).
+**[YURI ODAGIRI](https://orcid.org/0009-0001-2250-1784)** · Preprint · 31 December 2026
 
-- [Admissible approximations](OrbitProof/Orbit/Basic.lean) specify the order of the quantifiers, the common denominator and the two groups of variables. [The field construction](OrbitProof/Orbit/Field.lean) gives `OrbitProof.orbitField` and the simultaneous approximation theorem.
-- [The scalar estimate](OrbitProof/Estimates/Scalar.lean) takes the subspace theorem for a coefficient field as input. [The projective specialization](OrbitProof/Input/Subspace.lean) and [the period input](OrbitProof/Input/Periods.lean) supply that theorem for `Curves.periodField`.
-- `OrbitProof.periodSeparation` gives linear disjointness over the algebraic numbers without any additional inputs. `OrbitProof.periodSeparationFull` also gives disjointness of the compositum from the algebraic closure of the approximation field over that field, and computes the intersection. [The formal embedding](OrbitProof/Algebra/Sharp.lean) keeps the two coefficient fields in separate tensor factors.
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Proof guide](checks/README.md) · [Independent statement](OrbitReview/Challenge.lean)
 
-## Dependencies
+Let $x=\pi+\sum_{j\ge1}10^{-j!}$. Fix a finite set of primes, and let $a_{\rm out}$ be the part of $|a|$ left after removing these primes, with $0_{\rm out}=1$. For every $\epsilon>0$ and all integers $u,v$ of sufficiently large height $H=\max(|u|,|v|)$, the inequality
 
-Lean 4.35.0 and the mathlib revision are pinned in [lean-toolchain](lean-toolchain) and [lakefile.toml](lakefile.toml). The [vendored sources](vendor/oai/README.md) record their origin, the port and the Apache 2.0 license. The curve-period subspace theorem and the result about π enter the present library. The theorem on logarithms of algebraic numbers is included for the companion paper on rounded powers. Both entry points share one copy of their common dependencies.
+$$
+u_{\rm out} v_{\rm out} (p_1)_{\rm out} (p_2)_{\rm out}
+\left|x^2u+2x^3v-p_1\right|
+\left|2xu+3x^2v-p_2\right|\ge H^{2-\epsilon}
+$$
+
+holds for **all** integer numerators $p_1,p_2$. The height threshold is independent of those numerators. See [the proof of this example](OrbitProof/Examples/Explicit.lean).
+
+## What the general theorem says
+
+Let $\Omega$ satisfy the projective subspace theorem specified in Section 2. The field $E$ consists of numbers with the approximation property in Definition 2.2. Its two groups of variables have different height constraints. Theorem 5.2 proves linear disjointness of $\Omega$ and $E$ over the algebraic numbers. Theorem 6.1 gives two restrictions on a single real limiting plane.
+
+Write $F=\Omega E$ and let $\bar E$ be the algebraic closure of $E$ in the complex numbers. For a real $n$ by $m$ matrix $X$ over $F$, assume that $\det([X\mid-I_n]C)$ is nonzero for every full column rank $(m+n)$ by $n$ matrix $C$ over $\bar E$. Fix real $Y,b$ over $F$ and $0<\tau\le1$. Write $\Pi(w)$ for the product of the parts away from the chosen primes of all coordinates of $w$. Theorem 2.3 gives
+
+$$
+\Pi(q)\Pi(h)\Pi(p)\prod_{i=1}^{n}|(Xq+Yh+b-p)_i|
+\ge H^{n-\epsilon}
+$$
+
+for every $\epsilon>0$, all integer $q$ with sufficiently large $H=\lVert q\rVert_\infty$, all integer $h$ with $|h_j|\le H^{1-\tau}$, and all integer $p$. No effective threshold is claimed. Section 8 proves sharpness of the exponents and explains the cost of the smaller parameters. Section 9 shows how unrestricted real shifts can violate the estimate.
+
+The [curve-period specialization](OrbitProof/Library.lean) provides the subspace theorem input. Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$ at every real $x\in F\setminus E$, including the explicit value above for the field of curve periods. The [comparison theorem](OrbitReview/Solution.lean) takes all dimensions and allows arbitrary rational polynomials evaluated at that value for the parameters and shift.
 
 ## Reproduction
 
-With elan and Git installed, run the following commands in the repository root.
+With elan and Git installed, run these commands from the repository root.
 
-```sh
+~~~sh
 lake exe cache get
 lake build
-lake build OAI
+lake build OAI OrbitReview.Solution
+lake env lean checks/Verify.lean
 lake env lean checks/VerifyExternal.lean
-```
+lake env lean checks/VerifyFinal.lean
+~~~
 
-The default target builds the separation library. The second build adds the remaining external modules, including the logarithm theorem. The [audit](checks/VerifyExternal.lean) checks the statements of the unconditional separation results and enumerates the declarations in the library and the two upstream import closures. It requires the transitive axioms of each declaration to be a subset of `propext`, `Classical.choice` and `Quot.sound`. No precompiled Lean files are distributed.
+The [toolchain](lean-toolchain) pins Lean 4.35.0 and the [Lake configuration](lakefile.toml) pins mathlib. The default target builds the proof of the paper. The second build adds the solution and the rest of the external library. The checks restrict transitive axioms to `propext`, `Quot.sound` and `Classical.choice`. On Linux, run the separate comparison with the Lean toolchain's sandbox dependencies installed.
+
+~~~sh
+lake build OrbitReview.Challenge
+lake comparator
+~~~
+
+The reference has one intentional proof hole and stays outside the solution and audit import graphs. The [proof guide](checks/README.md) explains what each test checks. To typeset the paper, copy [main.tex](paper/main.tex) into an empty directory and run the following command there.
+
+~~~sh
+latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+~~~
+
+## Sources and preparation
+
+The [vendored sources](vendor/oai/README.md) record their origin, compatibility edits and [Apache 2.0 license](vendor/oai/LICENSE). This paper uses the projective subspace theorem for curve periods and the results about $\pi$. The theorem on logarithms of algebraic numbers is included for the companion paper on rounded powers. The two entry points share a single copy of their common dependencies.
+
+Yuri Odagiri supplied the source material and commissioned development, formalization and review. OpenAI Codex agents using GPT-6 developed proofs, implemented and checked the Lean formalization, adapted the upstream library to Lean 4.35.0 and revised and proofread the English preprint. See [citation information](CITATION.cff) and [formalization metadata](formalization.yaml).

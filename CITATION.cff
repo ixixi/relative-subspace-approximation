@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint and identify the exact revision of the Lean proofs."
+title: "A relative subspace theorem and sharp multiplicative approximation with sparse perturbations"
+type: software
+authors:
+  - family-names: Odagiri
+    given-names: Yuri
+    orcid: "https://orcid.org/0009-0001-2250-1784"
+repository-code: "https://github.com/ixixi/relative-subspace-approximation"
+preferred-citation:
+  type: unpublished
+  title: "A relative subspace theorem and sharp multiplicative approximation with sparse perturbations"
+  authors:
+    - family-names: Odagiri
+      given-names: Yuri
+      orcid: "https://orcid.org/0009-0001-2250-1784"
+  year: 2026
+  notes: "Preprint, 31 December 2026. See paper/main.pdf."
