@@ -47,7 +47,9 @@ OrbitProof.Estimates.Witness	W WPLUS
 OrbitProof.Examples.Applications	WR EXPLICIT POWER OPT
 OrbitProof.Examples.Argument	PI LAMBDA EXPLICIT
 OrbitProof.Examples.Auxiliary	OPT
+OrbitProof.Examples.AuxiliarySequence	OPT
 OrbitProof.Examples.BadShift	OPT
+OrbitProof.Examples.BoxSequence	OPT
 OrbitProof.Examples.Columns	WR
 OrbitProof.Examples.Dirichlet	POWER OPT
 OrbitProof.Examples.Explicit	EXPLICIT
@@ -55,6 +57,7 @@ OrbitProof.Examples.Factors	OPT
 OrbitProof.Examples.Height	POWER OPT
 OrbitProof.Examples.Numerical	WR EXPLICIT POWER OPT
 OrbitProof.Examples.Optimal	OPT
+OrbitProof.Examples.OptimalSequence	OPT
 OrbitProof.Examples.Pair	EXPLICIT
 OrbitProof.Examples.Pigeonhole	POWER OPT
 OrbitProof.Examples.Power	POWER
@@ -65,6 +68,7 @@ OrbitProof.Examples.Rectangle	OPT
 OrbitProof.Examples.Remainder	WR
 OrbitProof.Examples.RemainderR0	WR EXPLICIT POWER
 OrbitProof.Examples.ShiftLimit	OPT
+OrbitProof.Examples.ShiftSequence	OPT
 OrbitProof.Examples.Simultaneous	WR EXPLICIT POWER OPT
 OrbitProof.Examples.Wronskian	WR
 OrbitProof.Filtration.Bidegree	GROW

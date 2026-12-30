@@ -11,3 +11,6 @@ public import OrbitProof.Matrix.Application
 public import OrbitProof.Orbit.Factorial.Examples
 public import OrbitProof.Examples.Simultaneous
 public import OrbitProof.Examples.Explicit
+public import OrbitProof.Examples.AuxiliarySequence
+public import OrbitProof.Examples.OptimalSequence
+public import OrbitProof.Examples.ShiftSequence

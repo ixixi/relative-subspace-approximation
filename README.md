@@ -25,7 +25,7 @@ $$
 \ge H^{n-\epsilon}
 $$
 
-for every $\epsilon>0$, all integer $q$ with sufficiently large $H=\lVert q\rVert_\infty$, all integer $h$ with $|h_j|\le H^{1-\tau}$, and all integer $p$. No effective threshold is claimed. Section 8 proves sharpness of the exponents and explains the cost of the smaller parameters. Section 9 shows how unrestricted real shifts can violate the estimate.
+for every $\epsilon>0$, all integer $q$ with sufficiently large $H=\lVert q\rVert_\infty$, all integer $h$ with $|h_j|\le H^{1-\tau}$, and all integer $p$. No effective threshold is claimed. Section 8 proves sharpness by fixing one sequence of approximating pairs before choosing the exponents. A separate one-dimensional example with $\tau=1/3$ explains the cost of the smaller parameters. Section 9 shows how unrestricted real shifts can violate the estimate.
 
 The [curve-period specialization](OrbitProof/Library.lean) provides the subspace theorem input. Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$ at every real $x\in F\setminus E$, including the explicit value above for the field of curve periods. The [comparison theorem](OrbitReview/Solution.lean) takes all dimensions and allows arbitrary rational polynomials evaluated at that value for the parameters and shift.
 
@@ -59,4 +59,4 @@ latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 
 The [vendored sources](vendor/oai/README.md) record their origin, compatibility edits and [Apache 2.0 license](vendor/oai/LICENSE). This paper uses the projective subspace theorem for curve periods and the results about $\pi$. The theorem on logarithms of algebraic numbers is included for the companion paper on rounded powers. The two entry points share a single copy of their common dependencies.
 
-Yuri Odagiri supplied the source material and commissioned development, formalization and review. OpenAI Codex agents using GPT-6 developed proofs, implemented and checked the Lean formalization, adapted the upstream library to Lean 4.35.0 and revised and proofread the English preprint. See [citation information](CITATION.cff) and [formalization metadata](formalization.yaml).
+Yuri Odagiri supplied the source material and commissioned development, formalization and review. OpenAI Codex agents using GPT-6 developed proofs, implemented and checked the Lean formalization, adapted the upstream library to Lean 4.35.0 and reviewed, revised and proofread the English preprint. See [citation information](CITATION.cff) and [formalization metadata](formalization.yaml).

@@ -49,7 +49,9 @@ import all OrbitProof.Estimates.Witness
 import all OrbitProof.Examples.Applications
 import all OrbitProof.Examples.Argument
 import all OrbitProof.Examples.Auxiliary
+import all OrbitProof.Examples.AuxiliarySequence
 import all OrbitProof.Examples.BadShift
+import all OrbitProof.Examples.BoxSequence
 import all OrbitProof.Examples.Columns
 import all OrbitProof.Examples.Dirichlet
 import all OrbitProof.Examples.Explicit
@@ -57,6 +59,7 @@ import all OrbitProof.Examples.Factors
 import all OrbitProof.Examples.Height
 import all OrbitProof.Examples.Numerical
 import all OrbitProof.Examples.Optimal
+import all OrbitProof.Examples.OptimalSequence
 import all OrbitProof.Examples.Pair
 import all OrbitProof.Examples.Pigeonhole
 import all OrbitProof.Examples.Power
@@ -67,6 +70,7 @@ import all OrbitProof.Examples.Rectangle
 import all OrbitProof.Examples.Remainder
 import all OrbitProof.Examples.RemainderR0
 import all OrbitProof.Examples.ShiftLimit
+import all OrbitProof.Examples.ShiftSequence
 import all OrbitProof.Examples.Simultaneous
 import all OrbitProof.Examples.Wronskian
 import all OrbitProof.Filtration.Bidegree
@@ -373,7 +377,9 @@ run_cmd do
       `OrbitProof.weight, `OrbitProof.weightAndRank, `OrbitProof.R0.parameters,
       `OrbitProof.R0.nearest, `OrbitProof.R0.shift, `OrbitProof.R0.nearestShift,
       `OrbitProof.explicit_pair, `OrbitProof.shifted_remainders, `OrbitProof.power_approximation,
-      `OrbitProof.optimal_powers, `OrbitProof.auxiliary_exponent, `OrbitProof.shift_counterexample] do
+      `OrbitProof.optimal_powers, `OrbitProof.auxiliary_exponent, `OrbitProof.shift_counterexample,
+      `OrbitProof.optimal_sequence, `OrbitProof.auxiliary_sequence,
+      `OrbitProof.shift_counterexample_sequence] do
     unless mapped.contains n do errors := errors.push s!"Unmapped conclusion {n}"
   logInfo m!"Mapped {ids.size} claims and {labels.length} TeX labels"
   logInfo m!"Unfinished claims ({pending.size}) {pending}"
@@ -398,4 +404,14 @@ run_cmd do
      `OAI.NumberTheory.Transcendence.Curves.pi_mem_periodField,
      `OAI.NumberTheory.Transcendence.CurvePeriods.Approx.PiTranscendental.assembled,
      `OAI.NumberTheory.Transcendence.CurvePeriods.curve_period_subspace_theorem]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.optimal_sequence
+    [`OrbitProof.Approx.optimal_along, `OrbitProof.Approx.optimal_threshold,
+     `OrbitProof.Approx.box_limit, `OrbitProof.Approx.factor_lower, `OrbitProof.Approx.rest_bound,
+     `OrbitProof.R0.shift]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.auxiliary_sequence
+    [`OrbitProof.Approx.auxiliary_along, `OrbitProof.Approx.skew_threshold, `OrbitProof.remainders,
+     `OrbitProof.Approx.box_limit, `OrbitProof.Approx.auxiliary_differences]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.shift_counterexample_sequence
+    [`OrbitProof.Approx.increments, `OrbitProof.Approx.limit_of_steps,
+     `OrbitProof.Approx.shifted_product_tail, `OrbitProof.remainders]
   if !pending.isEmpty then throwError "Unfinished claims ({pending.size}) {pending}"

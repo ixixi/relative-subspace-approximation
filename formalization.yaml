@@ -3,7 +3,7 @@ project:
   name: A relative subspace theorem and sharp multiplicative approximation with sparse perturbations
   description: >
     A relative weight inequality and a strict rank bound yield a product estimate
-    for all integer numerators with shifts and smaller integer parameters.
+    for all integer numerators, with fixed shifts over the compositum and smaller integer parameters.
     The comparison covers the explicit family of remainder matrices at the sum
     of pi and Liouville's constant.
   authors:
@@ -31,7 +31,7 @@ automation:
     proofread the English preprint.
 review:
   status: unchecked
-  notes: "The Lean checks concern proofs and their declarations. No independent human review is asserted."
+  notes: "Codex agents reviewed the mathematics and compared the paper with the Lean declarations. No independent human review is asserted."
 alignment:
   statements:
     - source: "Section 9, explicit remainder matrices with polynomial parameters and shifts at the sum of pi and Liouville's constant"
