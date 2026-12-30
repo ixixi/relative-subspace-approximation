@@ -244,8 +244,9 @@ in $S$. For any $S$-unit $z$, some power $m^a$ clears the denominators
 of both $z$ and $z^{-1}$. Indeed, each denominator is supported on these
 primes, so their product divides a power of $m$. Conversely, for any
 fixed $m$ these two integrality conditions imply $|z|_v=1$ wherever
-$v$ is finite and $|m|_v=1$. This description persists in a compositum
-and under conjugation. We may include in $S$ all the places above $S_0$.
+$v$ is finite and $|m|_v=1$. These integrality conditions persist under
+conjugation and passage to a compositum. We may enlarge $S$ to include
+every place above a prime dividing $m$ and every place above $S_0$.
 
 Two tuples can be approximated together over the compositum of their
 Galois fields. Multiply the two integers $m$, concatenate the variable
@@ -395,23 +396,26 @@ For any coordinate basis $B$ on $T$ the $r$ blocks $a_j A^+$ for
 $j\in B$ give an injective map from $\bigoplus_{j\in B} A^+$.
 \end{lemma}
 \begin{proof}
-Since $(C_*)_B$ is invertible, the corresponding minor of $C_\nu$
-is nonzero on a tail. Hence $(C_M)_B$ is invertible over $M$.
-A relation supported on $B$ belongs to $\mathcal R_{i+1}$ and annihilates
-$C_M$, so every coefficient is zero.
-If $W_{0,B^c}$ were singular, its kernel would give a nonzero vector
-in $\ker W_0$ vanishing on $B$. This is impossible since $C_M$ is a
-basis matrix of that kernel. Put $\Delta=\det W_{0,B^c}$. Solving the
-lower-degree equations after clearing this minor gives
+For the upper bound use the fixed chart with
+$\Delta=\det W_{0,B_0^c}\ne0$. Clearing this minor in the
+lower-degree equations gives
 \[
- \Delta V\subseteq\sum_{j\in B} a_j
+ \Delta V\subseteq\sum_{j\in B_0} a_j
  A(l_{i+1}+(d-r)l_i,p_{i+1}+(d-r)p_i).
 \]
-Multiplication by $\Delta$ is injective. Use \eqref{eq:stages}.
-For $r=d$ use $\Delta=1$.
+Multiplication by $\Delta$ is injective. Since $d-r\le d$,
+\eqref{eq:stages} gives the upper bound. For $r=d$ the empty minor is one.
+
+Now take any coordinate basis $B$ on $T$. Since $(C_*)_B$ is invertible,
+the corresponding minor of $C_\nu$ is nonzero on a tail. Hence $(C_M)_B$
+is invertible over $M$. Any relation $wa=0$ with entries in $A^+$
+supported on $B$ lies in $\mathcal R_{i+1}$ and annihilates $C_M$,
+so $w=0$. This proves injectivity and $r d_+\le\ell$.
+The remaining inequality follows from $A^-\subseteq A^+$.
 \end{proof}
-We use $\Delta$ only to count dimensions. Choose a monomial basis of
-$A^+$, take all the indicated $B$ blocks and complete with generators
+We used $\Delta$ only to count dimensions. For any such $B$, choose
+a monomial basis of $A^+$, take all the $B$ blocks and complete
+to a basis of $V$ with generators
 $x_c=a_{j_c}u_c$ where $u_c$ is a monomial. The map
 \begin{equation}\label{eq:lift}
  V\longrightarrow M^{1\times r},\qquad
@@ -727,9 +731,10 @@ with those rows. In the notation of Section~\ref{sec:plane} form
 where $\varepsilon_{B_0}$ is the sign of the permutation ordering the
 columns as $B_0,B_0^c$. An empty minor is one. In this order write
 $W_0(\nu)=[W_f\mid W_p]$. The normalized chart is the vertical
-stack of $I_r$ and $-W_p^{-1}W_f$. Subtracting a multiple of the
-lower block of rows from the upper block replaces the upper left
-block by $P_\nu C_\nu$ and the upper right by zero. Taking determinants
+stack of $I_r$ and $-W_p^{-1}W_f$. Right-multiply the reordered matrix
+by the block lower unitriangular matrix with lower left block
+$-W_p^{-1}W_f$. The product is block upper triangular with diagonal
+blocks $P_\nu C_\nu$ and $W_p$. Taking determinants
 and using $\varepsilon_{B_0}^{-1}=\varepsilon_{B_0}$ gives
 \begin{equation}\label{eq:block}
  G_\nu/b_\nu=\det((P_\nu/D_\nu)C_\nu).
@@ -958,8 +963,9 @@ gives, for all sufficiently large $L$,
  f\ge \frac{H^{1-\delta/2}}{C_X^{m+n}}
    \ge H^{1-\delta}
 \]
-for every factor $f$ of $P$. Indeed, replacing $f$ by $H$ in $PV$
-gives at most $C_X^{m+n}H^n$. Increase the threshold to absorb the constant.
+for every factor $f$ of $P$. Replacing $f\ge1$ by $H$ multiplies
+$PV$ by $H/f$, so $(H/f)PV\le C_X^{m+n}H^n$. Combine this with
+$PV\ge H^{n-\delta/2}$ and increase the threshold to absorb the constant.
 In particular each factor is $H^{1+o(1)}$ on this same sequence.
 For any $\eta>0$ and $c<1$, eventually
 \[
@@ -1037,9 +1043,10 @@ For $x=\pi+\Lambda$ the entries in Corollary~\ref{cor:wr} are
 This follows by expanding the Taylor polynomial of $Z^{n+j}$ at $x$
 through order $n-1$. In particular \eqref{eq:rpp} holds with $Y,b$
 given by arbitrary fixed rational polynomials in $x$, uniformly over
-the indicated integer variables. This is a self-contained numerical
-specialization of the matrix assertion. The height threshold may depend
-on the chosen polynomials.
+the indicated integer variables. All entries are explicit in $x$.
+The curve-period theorem in \cite{CP} supplies $\mathrm{ST}(\PP)$
+for this specialization. The height threshold may depend on the chosen
+polynomials.
 
 \paragraph{Formalization.}
 The \href{https://github.com/ixixi/relative-subspace-approximation}
