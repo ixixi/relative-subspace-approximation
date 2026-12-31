@@ -14,3 +14,8 @@ public import OrbitProof.Examples.Explicit
 public import OrbitProof.Examples.AuxiliarySequence
 public import OrbitProof.Examples.OptimalSequence
 public import OrbitProof.Examples.ShiftSequence
+public import OrbitProof.RealPlanes.Final
+public import OrbitProof.RealExample.Final
+public import OrbitProof.Simultaneous.Final
+public import OrbitProof.OptimalFamily.Final
+public import OrbitProof.Corollaries

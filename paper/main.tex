@@ -50,20 +50,27 @@
 \end{center}
 
 \begin{abstract}
-How small can the product of the errors in a fixed system of linear
-forms be when all integer numerators are allowed? We give a lower
-bound for matrices over a compositum. One coefficient field satisfies
-a subspace theorem, and the other admits approximations by rational
-expressions in small-height numbers and units. We prove that the
-fields are linearly disjoint over the algebraic numbers. A common
-limiting plane gives both a weight inequality and a strict rank
-bound for the rows with positive weight. Under a determinant condition
-this yields a sharp estimate involving the parts of all numerator
-and denominator coordinates away from any fixed finite set of primes.
-The shift and the coefficients of the smaller integer parameters
-may be any fixed real elements of the compositum.
-We apply it to matrices of polynomial remainders at the sum of
-$\pi$ and Liouville's constant.
+We study products of errors in fixed systems of linear forms over
+a compositum $F=\Omega E$. The field $\Omega$ satisfies a projective
+subspace theorem, and $E$ admits approximations by rational expressions
+in numbers of small height and $S$-units. We prove that $\Omega$ and
+$E$ are linearly disjoint over $\kk$. For forms over $F$, one real
+limiting subspace satisfies
+both a weight inequality and a strict rank bound. Under a determinant
+test on real subspaces, a fixed $n$ by $m$ matrix $X$ over $F\cap\R$
+then satisfies
+\[
+ \PO(q)\PO(h)\PO(p)\prod_i |(Xq+Yh+b-p)_i|\ge H^{n-\epsilon}
+\]
+for all integer $q$ of sufficiently large height $H=\|q\|_\infty$,
+all integer $h$ with $|h_j|\le H^{1-\tau}$ and all integer $p$.
+Here $Y,b$ over $F\cap\R$, $\epsilon>0$ and $0<\tau\le1$ are fixed.
+Here $\PO$ multiplies the parts of the coordinates away from a fixed
+finite set of primes, counting zero as one. For $0<\tau<1$ and suitable
+matrices the powers are simultaneously sharp. Every real $x\in F\setminus E$
+has polynomial approximation exponents $w_d(x)=d$ for all $d\ge1$.
+For the field of curve periods this includes the sum of $\pi$ and
+Liouville's constant.
 \end{abstract}
 \section{The example and the problem}
 \label{sec:example}
@@ -91,6 +98,15 @@ The relation $3X_{11}+X_{22}=0$ between the two diagonal
 entries (numbered from one here) precludes an argument requiring
 linear independence of all the minors together with $1$.
 
+The same number $x$ has the exact polynomial approximation exponents
+\[
+ w_d\left(\pi+\sum_{j\ge1}10^{-j!}\right)=d
+ \qquad (d\ge1).
+\]
+Here $w_d$ measures small nonzero values of integer polynomials
+of degree at most $d$ in terms of their coefficient height.
+Corollary~\ref{cor:power} proves this for a whole class of real numbers.
+
 The numerator matters even in one dimension. A bound in terms
 of the distance to the nearest integer cannot distinguish two
 numerators with very different parts away from $S_0$. We retain
@@ -99,25 +115,33 @@ Theorem~\ref{thm:R} also allows an inhomogeneous term $Yh+b$.
 The entries of $Y$ and $b$ are fixed real elements of the compositum
 in Section~\ref{sec:setup}. The coordinates of $h$ are bounded by
 $H^{1-\tau}$ for a fixed $0<\tau\le1$, and the product acquires the
-additional factor $\PO(h)$. Section~\ref{sec:sharp} shows why
-this factor is needed.
+additional factor $\PO(h)$. For suitable matrices and each
+$0<\tau<1$, a single sequence realizes the optimal powers of all
+the integer coordinates, including those of $h$
+(Corollary~\ref{cor:simultaneous}).
 
 \paragraph{The determinant condition.}
 Write $k=\overline{\mathbb Q}\subset\C$. The perturbations form a
 field $E$ containing $k$, defined by simultaneous approximations in
-Definition~\ref{def:E}. Our test on $X$ asks for nonvanishing of
-$\det(XA-B)$ whenever $\binom AB$ has full column rank over the
-algebraic closure of $E$ in $\C$. It is a pointwise test. After
-transposition, the polynomials have the same form as the defining
-polynomials of the hypersurfaces in \cite[(2.3)--(2.5)]{BKM}. In
+Definition~\ref{def:E}. For an $n$ by $m$ matrix $X$ our test requires
+$\det(XA-B)\ne0$ for every $(m+n)$ by $n$ matrix $\binom AB$ of
+rank $n$ whose entries are real and algebraic over $E$.
+Testing complex entries algebraic over $E$ would exclude
+$\bigl(\begin{smallmatrix}x&-x^2\\x^2&x\end{smallmatrix}\bigr)$
+at the same $x=\pi+\Lambda$. The real test succeeds there
+(Example~\ref{ex:realplane}).
+
+After transposition and a change of sign in $B$, these determinants
+have the same form as the defining polynomials of the hypersurfaces in \cite[(2.3)--(2.5)]{BKM}. In
 that setting the test concerns the image of the support in each
 ball and uses real coefficient matrices. Let $\mu$ be a Federer
 measure on an open subset of Euclidean space, and let $\Phi$ be a
 continuous matrix-valued map on that set. If the pair $(\Phi,\mu)$ is
 good and weakly non-planar, the image measure is strongly extremal
 \cite[Theorem~2.3]{BKM}. Here the matrix is specified in
-advance. The relation among its entries in the example above is
-compatible with every one of our determinant tests.
+advance. The coefficients of the numerical test come from a fixed
+subfield of $\R$. Its formal counterpart in Section~\ref{sec:R}
+allows arbitrary real test matrices by separating the two fields.
 
 \paragraph{Weights and the coefficient fields.}
 Breuillard and de Saxc\'e obtain a filtration by rational subspaces
@@ -145,7 +169,10 @@ that result already covers transcendence of $\Lambda$ over $\PP$.
 Darling \cite[Theorems~1--2]{Darling} uses a scalar two-coordinate
 finite-prime estimate to control repeated digit blocks. The example
 \eqref{eq:explicit} instead requires a product estimate at a
-specified matrix involving both fields. Long \cite[Theorem~1]{Long}
+specified matrix involving both fields. In \cite[Theorem~1]{Low}, $\PP$ is shown to be linearly disjoint
+over $\Q$ from the field generated over $\Q$ by real numbers with
+linear block complexity in some integer base.
+Long \cite[Theorem~1]{Long}
 proves linear disjointness for broad Siegel $E$-values and Mahler
 values using a subspace theorem for sets of positive upper density
 \cite[Proposition~4]{Long}. He also proves a linear upper bound for
@@ -165,7 +192,12 @@ selection gives the weight inequality in Section~\ref{sec:W}.
 A second use of the scalar estimate, now on a determinant, forces a
 strict rank drop on that very plane. Section~\ref{sec:R} converts
 these conclusions to a product bound by restricting to the coordinates
-of full growth. Section~\ref{sec:boundary} gives an independent proof
+of full growth. To pass from a formal obstruction on a real plane
+to a numerical one we approximate the coordinates by real elements
+algebraic over $E\cap\R$, preserving each polynomial relation over
+this field on a tail.
+Section~\ref{sec:sharp} gives examples and constructs the sequences
+proving sharpness. Section~\ref{sec:boundary} gives an independent proof
 of the homogeneous nearest-integer bound. It uses the weight inequality
 \eqref{eq:W} and the determinant condition \eqref{eq:r0} alone, without
 the strict rank bound \eqref{eq:Wp}.
@@ -231,7 +263,9 @@ one can choose one tuple and $y\in K^s,z\in K^t$ such that
  h(y_i)\le C\sigma N,\qquad D_0(y,z)\ne0,\qquad
  |G_i(y,z)/D_0(y,z)-u_i|\le e^{-AN}.
 \end{equation}
-For each $j$ the chosen sequence $z_j$ consists eventually of $S$-units
+In particular, the number and degree bound of the $y$ variables stay
+fixed as $\sigma$ decreases or $A$ increases. For each $j$ the
+chosen sequence $z_j$ consists eventually of $S$-units
 of height $O_{\sigma,A}(N)$ or has height $o(N)$. The latter alternative
 allows zero. All these bounds refer to the same choices for every
 sufficiently large $N$. The approximation uses the
@@ -274,13 +308,18 @@ the original ratios.
 
 Write $F=\Omega E$ and let $\bar E$ be the algebraic closure of $E$ in $\C$.
 For $X\in M_{n,m}(F\cap\R)$ with $n,m\ge1$ put $D_X=[X\mid-I_n]$.
-Our condition is
+Write $K_0=\bar E\cap\R$. Our numerical test is
+\begin{equation}\tag{R0$_{\R}$}\label{eq:r0real}
+ \det(D_X C)\ne0\quad
+ (C\in M_{m+n,n}(K_0),\ \rk C=n).
+\end{equation}
+We also use the stronger complex test
 \begin{equation}\tag{R0}\label{eq:r0}
  \det(D_X C)\ne0\quad
  (C\in M_{m+n,n}(\bar E),\ \rk C=n).
 \end{equation}
 \begin{theorem}[Multiplicative approximation, R++]\label{thm:R}
-Assume $\mathrm{ST}(\Omega)$ and \eqref{eq:r0}. Fix $S_0$, $b\in(F\cap\R)^n$,
+Assume $\mathrm{ST}(\Omega)$ and \eqref{eq:r0real}. Fix $S_0$, $b\in(F\cap\R)^n$,
 $Y\in M_{n,k_0}(F\cap\R)$, $k_0\ge0$, $0<\tau\le1$ and $\epsilon>0$.
 For every $q\in\Z^m$ of sufficiently large height $H=\|q\|_\infty$,
 every $h\in\Z^{k_0}$ with $|h_j|\le H^{1-\tau}$ and every $p\in\Z^n$,
@@ -293,7 +332,9 @@ When $k_0=0$ this is R+. Taking nearest integers then gives
 $\PO(q)\prod_i\|(Xq+b)_i\|_{\R/\Z}\ge H^{-\epsilon}$ by starting
 with $\epsilon/2$ and using $\PO(p)\ll H^n$. We call the homogeneous
 case of this last assertion R. The height threshold may depend on $X,Y,b,S_0,\tau,\epsilon$
-but is uniform in the three integer vectors. We make no effectivity claim.
+but is uniform in the three integer vectors. We make no effectivity
+claim. Example~\ref{ex:realplane} separates the two tests.
+We do not claim that either is necessary for \eqref{eq:rpp}.
 
 \section{A filtration and a limiting plane}
 \label{sec:plane}
@@ -578,7 +619,7 @@ subsequence over the finitely many places.
 
 Each replaced row is bounded by a constant times $|u_c^v|e^{-\theta N}$.
 Use the monomial basis multiplied by $D'$ as input. By \eqref{eq:cost}
-the logarithm of the product divided by $N$ is at most
+if the product is nonzero, its logarithm divided by $N$ is at most
 $d_+ C_0(L+D_1)\eta_0-d_-\theta+o(1)$, since the infinite weights
 sum to one. This is eventually bounded above by a negative constant.
 Equivalently, the product is bounded by an exponential with
@@ -644,7 +685,7 @@ assume $|L_i(a_\nu)|\le H^{1-\lambda_i+o(1)}$ with finite
 $\lambda_i\ge0$. Give coordinate rows $e_j$ weight $1-t_j$.
 
 \begin{theorem}[Relative weight and rank bounds]\label{thm:W}
-There is a real plane $T$ of dimension $r\ge1$ containing $a_*$ on which
+There is a real linear subspace $T$ of dimension $r\ge1$ containing $a_*$ on which
 each identically zero coordinate vanishes. Whenever $L_i^\sharp$ for
 $i\in I$ and $e_j$ for $j\in J$ restrict to a basis on $T$ over $\mathcal L$,
 and $B$ is any coordinate basis on $T$, one has
@@ -683,7 +724,8 @@ Choose $\eta=C\sigma\le\eta_0$ so small that
 \end{equation}
 Now fix $t,U$, the remaining stages and a subsequence with one polynomial
 tuple. Construct $T$ as in Section~\ref{sec:plane} before choosing any
-violating basis.
+violating basis. We use this same chart and the same low-degree
+relations for \eqref{eq:Wp}.
 
 \paragraph{Proof of \eqref{eq:W}.}
 Suppose a violation exists. Assemble the $r$ chosen rows in $L$,
@@ -718,7 +760,10 @@ If the product is nonzero, its logarithm divided by $N$ is bounded above by
 By \eqref{eq:bounds}, \eqref{eq:budget} and the excess, this is at most
 $-d_-\xi/2+o(1)$. The resulting exponential bound also holds when
 the product is zero. Lemma~\ref{lem:st} contradicts basis independence.
-The argument never requires $J\subseteq B$.
+The mixed basis indexed by $I,J$ controls the archimedean
+evaluations. The coordinate basis $B$ determines which integer
+factors we count at the chosen finite primes. The argument never
+requires $J\subseteq B$.
 
 \paragraph{Proof of \eqref{eq:Wp}.}
 If the rank were full, take $r$ independent rows of positive weight.
@@ -769,6 +814,8 @@ would be insufficient.
 
 \section{From ranks to products}
 \label{sec:R}
+We first record the rank conclusion for complex planes. We then
+prove the real counterpart needed for Theorem~\ref{thm:R}.
 \begin{lemma}\label{lem:transfer}
 Under \eqref{eq:r0}, $D_X^\sharp$ restricted to any right complex
 $u$-plane has rank $\min(u,n)$. Each nonempty row submatrix of $X$
@@ -805,6 +852,110 @@ Ordering the rows of $X$ with the chosen subset first gives a
 block lower triangular product with diagonal blocks
 $D_{X_I} C'$ and $-I_{n-b'}$. Hence its nonvanishing determinant
 forces $\det(D_{X_I} C')\ne0$.
+\end{proof}
+
+\paragraph{Real specialization.}
+The specialization in Lemma~\ref{lem:transfer} need not preserve
+reality. We use a different construction for \eqref{eq:r0real}.
+
+\begin{lemma}\label{lem:conjugation}
+Both $E$ and $\bar E$ are stable under complex conjugation.
+For $z\in E$ its real and imaginary parts belong to $E_0=E\cap\R$.
+\end{lemma}
+\begin{proof}
+Use the enlarged blocks following Definition~\ref{def:E}. Conjugate
+the coefficients and use the conjugate variables. The degrees,
+heights, unit conditions and absolute errors are preserved, and the
+new denominator is nonzero whenever the original one is. Thus a tuple
+can be approximated after conjugation. Conjugating a polynomial
+equation over $E$ gives the assertion for $\bar E$. For real and
+imaginary parts use $z+\bar z$ and $z-\bar z$, dividing by $2$
+and $2i$ respectively, since $i\in k\subset E$.
+\end{proof}
+
+\begin{lemma}\label{lem:simple-root}
+Let $x$ be a simple real root of a real polynomial $P$, and let
+real polynomials $P_j$ converge to $P$ pointwise on $\R$.
+There exist $x_j\to x$ with $P_j\ne0$ and $P_j(x_j)=0$ eventually.
+\end{lemma}
+\begin{proof}
+Write $P(T)=(T-x)R(T)$ with $R(x)\ne0$. For arbitrarily small $d>0$
+we have $P(x-d)P(x+d)<0$. At these two fixed points the signs
+persist for large $j$. Hence $P_j$ is nonzero with a root within $d$
+of $x$. Choosing a closest real root whenever $P_j$ is nonzero
+and has one, and $x$ otherwise, gives the claimed sequence.
+\end{proof}
+
+A germ of sequences is a sequence modulo eventual equality, with
+termwise ring operations. Write $\mathcal G(\R)$ and $\mathcal G(\C)$
+for the corresponding rings and regard constants as constant germs.
+
+\begin{lemma}\label{lem:real-specialization}
+Let $K\subseteq\R$ be a subfield and $S'$ a finite set of reals.
+There are a subfield $L\subseteq\R$ containing $K$ and $S'$ and
+a $K$-embedding $\sigma:L\to\mathcal G(\R)$ such that each
+$\sigma(z)$ is represented by a sequence of reals algebraic over $K$
+converging to $z$.
+\end{lemma}
+\begin{proof}
+Start with constants on $K$ and adjoin the elements of $S'$ one at
+a time. Given such a map on $L$, let $x$ be the next element.
+If $x$ is transcendental over $L$, assign it a sequence of rationals
+tending to $x$. Otherwise let $P$ be its minimal polynomial over $L$.
+In characteristic zero $x$ is a simple root. Replacing each coefficient
+by a representative of its image gives polynomials $P_j$ converging
+pointwise to $P$. By Lemma~\ref{lem:simple-root} there are real roots
+$x_j$ tending to $x$ on a tail where $P_j\ne0$. These roots are
+algebraic over $K$ by transitivity. Fill any missing initial terms
+with zero and assign $x$ this germ.
+
+In both cases evaluation defines a homomorphism on $L[x]$, since in
+the algebraic case the minimal polynomial relation holds in the germ
+ring. Sums and products preserve the required convergence and
+algebraicity. Every nonzero element maps to a unit, since the
+corresponding sequence has nonzero limit and is eventually nonzero.
+Taking quotients therefore extends the map to $L(x)$ with the same
+properties.
+\end{proof}
+
+\begin{lemma}[Real determinant test]\label{lem:real-transfer}
+Condition \eqref{eq:r0real} is equivalent to
+\begin{equation}\tag{FR}\label{eq:fr}
+ \det(D_X^\sharp(1\otimes C))\ne0\quad
+ (C\in M_{m+n,n}(\R),\ \rk C=n).
+\end{equation}
+Both tests pass to every nonempty row submatrix. Under this condition
+the restriction of $D_X^\sharp$ to every right real $u$-plane
+has rank $\min(u,n)$ over $\mathcal L$.
+\end{lemma}
+\begin{proof}
+Suppose \eqref{eq:fr} holds. If a matrix $C$ over $K_0$ failed
+\eqref{eq:r0real}, the determinant would vanish already in
+$\bar E\otimes_E F$ by Theorem~\ref{thm:sep}. Its image in
+$\mathcal L$ would vanish as well, contrary to \eqref{eq:fr}.
+
+Conversely assume \eqref{eq:r0real}, and suppose a real $C$ of rank
+$n$ gives zero in \eqref{eq:fr}. Apply
+Lemma~\ref{lem:real-specialization} over $E_0$ to its entries.
+The field $L(i)$ contains $E$ by Lemma~\ref{lem:conjugation}.
+The map $\sigma$ extends to $L(i)\to\mathcal G(\C)$ by applying it
+to real and imaginary parts and fixing $i$. It fixes $E$. As in
+Lemma~\ref{lem:transfer}, the determinant vanishes already in
+$L(i)\otimes_E F$. Applying $a\otimes f\mapsto\sigma(a)f$ with $f$
+constant gives zero in $\mathcal G(\C)$.
+
+Choose real representatives for the entries of $\sigma(C)$ as in
+Lemma~\ref{lem:real-specialization}, forming matrices $C_j$.
+Their entries belong to $K_0$ since they are algebraic over $E_0$.
+The germ identity says $\det(D_X C_j)=0$ eventually.
+A fixed nonzero $n$-row minor of $C$ maps to a unit, so the
+corresponding minor of $C_j$ is eventually nonzero. This contradicts
+\eqref{eq:r0real}.
+
+For \eqref{eq:fr}, the row construction of Lemma~\ref{lem:transfer}
+uses only real columns and gives the same block triangular matrix
+over $\mathcal L$. Extending or selecting real columns as in that
+lemma gives the rank in every dimension.
 \end{proof}
 
 \begin{lemma}\label{lem:add}
@@ -863,8 +1014,12 @@ $\lambda_i\ge\rho>0$.
 All coordinates of $h$ vanish on $T^0$ because their absolute values
 are at most $H^{1-\tau}\le A^{1-\tau}$, so $t_j\le1-\tau<1$.
 Thus the restrictions of the error rows are those of
-$[X_I^\sharp\mid-I_{b'}]$. Lemmas~\ref{lem:transfer} and
-\ref{lem:add} contradict the strict excess.
+$[X_I^\sharp\mid-I_{b'}]$ on the projection of $T^0$ to the
+$(q,p_I)$ coordinates. This projection is injective on $T^0$.
+Its image is a real $u$-plane, so Lemma~\ref{lem:real-transfer}
+gives rank $\min(u,b')$. Lemma~\ref{lem:add} contradicts the strict
+excess. Under \eqref{eq:r0}, Lemma~\ref{lem:transfer} gives the
+same rank directly by extending the projected basis to complex scalars.
 \end{proof}
 \section{Examples and sharpness}
 \label{sec:sharp}
@@ -947,9 +1102,46 @@ zero, so heights are unbounded. This proves the reverse bound for the
 supremum defining $w_d$.
 \end{proof}
 
+\begin{example}[A matrix that passes only the real test]\label{ex:realplane}
+Let $x\in(F\cap\R)\setminus E$. Theorem~\ref{thm:R} applies to
+\[
+ X=\begin{pmatrix}x&-x^2\\x^2&x\end{pmatrix},
+\]
+including $x=\pi+\Lambda$ for $\Omega=\PP$, although
+\eqref{eq:r0} fails. This one-parameter family is suggested by the
+two-parameter example of Das and Simmons
+\cite[\S4.1, footnote~7]{DS}.
+\end{example}
+\begin{proof}
+For $u=(1,-i)^{\mathsf T}$, the two columns $(u,0)$ and $(0,u)$
+are independent over $k$. Their images under $D_X$ are
+$(x+ix^2)u$ and $-u$, giving the complex obstruction.
+
+For the real test put $t=x^\sharp$. This element is transcendental
+over the right copy of $\C$ in $\mathcal L$. Indeed, the powers of
+$x$ are independent over $E$ by Theorem~\ref{thm:sep}. They stay
+independent on extending scalars to $\C$ in $\C\otimes_E F$, which
+embeds in $\mathcal L$.
+
+For a real $4$ by $2$ matrix $C$ write $p_{ij}$ for the determinant
+of rows $i,j$, numbered from one. Identifying reals with their right
+images, we obtain
+\[
+ \det(D_X^\sharp(1\otimes C))=
+ p_{34}+(p_{23}-p_{14})t+(p_{12}+p_{13}+p_{24})t^2+p_{12}t^4 .
+\]
+Vanishing would give $p_{12}=p_{34}=0$, $p_{23}=p_{14}$ and
+$p_{24}=-p_{13}$. The Pl\"ucker relation
+$p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$ then reads
+$p_{13}^2+p_{14}^2=0$. Over $\R$ this forces every minor of order
+two to vanish. Thus \eqref{eq:fr} holds, and
+Lemma~\ref{lem:real-transfer} gives \eqref{eq:r0real}.
+\end{proof}
+
 \paragraph{Optimal powers.}\label{par:optimal}
-Fix any matrix $X$ satisfying the hypotheses of Theorem~\ref{thm:R}.
-First set $S_0=\varnothing$, $b=0$ and $k_0=0$. For each positive
+We give two direct constructions before treating all the powers
+together. Start with $X$ satisfying the stronger \eqref{eq:r0}.
+Set $S_0=\varnothing$, $b=0$ and $k_0=0$. For each positive
 integer $L$ put $Q=L^n$. Partition the unit cube into $L^{mn}$ boxes
 by dividing each axis into $L^m$ equal intervals. Among the $(Q+1)^m$
 vectors of fractional parts of $Xq$ with $0\le q_j\le Q$, two fall
@@ -964,7 +1156,8 @@ $H\to\infty$, since a bounded subsequence of heights would leave
 only finitely many pairs and their errors could not approach zero.
 
 Write $P=\PO(q)\PO(p)$ and $V=\prod_i|X_iq-p_i|$. We have
-$H^m V\le1$. Each integer factor of $P$ is at most $C_X H$ with
+$H^m V\le1$. By a factor of $P$ we mean one of the $m+n$
+coordinate factors. Each is at most $C_X H$ with
 $C_X\ge1$, since all errors are at most one. Thus $PV\ll_X H^n$.
 For each $\delta>0$, applying \eqref{eq:rpp} with $\epsilon=\delta/2$
 gives, for all sufficiently large $L$,
@@ -988,7 +1181,8 @@ This proves sharpness of the powers. We do not address a constant
 lower bound after division by $H^n$.
 
 \paragraph{The auxiliary factor.}\label{par:auxiliary}
-Take $n=m=k_0=1$, $\tau=1/3$, $b=0$ and $S_0=\varnothing$.
+To test the power of $\PO(h)$ in the general bound,
+take $n=m=k_0=1$, $\tau=1/3$, $b=0$ and $S_0=\varnothing$.
 Let $x$ be as in Corollary~\ref{cor:wr} and use $X=(x)$, $Y=(x^2)$.
 For each positive integer $L$, pigeonhole the fractional parts of
 $xq+x^2h$ for $0\le q\le L^3$, $0\le h\le L$ into $L^4$ intervals.
@@ -1008,6 +1202,145 @@ the factor $\max(1,|h|)$ by its $c$-th power gives a product of size
 using $H\le L^3$. Thus for each $0<\epsilon<(1-c)/3$ this same
 sequence eventually violates the modified bound. Allowing $\tau=0$
 without restricting $Y$ would permit $Y=-X,h=q,p=b=0$.
+At the other endpoint $\tau=1$, each $|h_j|\le1$, so every
+auxiliary coordinate factor is one.
+
+\paragraph{Simultaneous sharpness.}
+We now prescribe the sizes of the individual errors. To construct
+sharp examples we impose a hypothesis on the enlarged matrix
+$A=[X\mid Y]$, with $m$ main and $k_0$ auxiliary columns.
+The lower bound in Theorem~\ref{thm:R} itself tests only $X$.
+
+\begin{theorem}\label{thm:simultaneous}
+Let $m,n\ge1$, $k_0\ge0$ and let $A$ be a real $n$ by $m+k_0$
+matrix satisfying the homogeneous all-numerator bound R+.
+Thus for each $S_0$ and $\epsilon>0$,
+\begin{equation}\label{eq:homogeneous}
+ \PO(u)\PO(p)\prod_i |(Au-p)_i|\ge M^{n-\epsilon},
+ \qquad M=\|u\|_\infty,
+\end{equation}
+for all integer $u$ of sufficiently large height $M$ and all
+integer $p$. Fix $0<\alpha_j<1$ and $v_i\ge0$ with
+$\sum_i v_i=m+\sum_j\alpha_j$. There is a sequence of integer
+triples $(q,h,p)$ with $H=\|q\|_\infty>1$ tending to infinity,
+$|h_j|\le H^{\alpha_j}$ and all errors nonzero, such that for
+every fixed finite set $S_0$ of primes
+\begin{equation}\label{eq:optimal}
+ \begin{aligned}
+ (q_l)_{\out}&=H^{1+o(1)},&
+ (h_j)_{\out}&=H^{\alpha_j+o(1)},\\
+ (p_i)_{\out}&=H^{1+o(1)},&
+ |(Xq+Yh-p)_i|&=H^{-v_i+o(1)} .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $d=m+k_0$. For $t>0$ let $0\le a_l\le1$ and $w_i\ge0$ satisfy
+$\sum_l a_l=\sum_i w_i$. We first find integers $u\ne0,p$ with
+\begin{equation}\label{eq:weighted-box}
+ |u_l|\le e^{a_l t},\qquad |(Au-p)_i|\le 2e^{-w_i t}.
+\end{equation}
+Indeed there are more than $\exp(t\sum_l a_l)$ integer vectors
+$z$ with $0\le z_l\le\lfloor e^{a_l t}\rfloor$. Partition the
+unit cube of fractional parts of $Az$ into $\lfloor e^{w_i t}\rfloor$
+equal intervals along each axis $i$. There are at most
+$\exp(t\sum_i w_i)$ boxes. Two vectors land in the same box.
+Take their difference and the difference of the integer parts.
+The bound follows from $\lfloor s\rfloor\ge s/2$ for $s\ge1$.
+
+Here is the uniform estimate that lets the weights vary with $t$.
+For each fixed $S_0$ consider the list of $d+2n$ factors and the
+matching list of exponents
+\[
+ (f_b)_b=\big((u_l)_{\out},\ (p_i)_{\out}/M,\ |(Au-p)_i|\big),
+ \qquad
+ (z_b)_b=(a_l,\ 0,\ -w_i).
+\]
+Each list is formed by concatenating three blocks. The exponents
+sum to zero. For every $\epsilon>0$, \eqref{eq:homogeneous} gives
+$\prod_b f_b\ge M^{-\epsilon}$ for large $M$. To remove this
+threshold, fix a positive integer $k'$ above it and apply the bound
+to $(k'u,k'p)$. Since $(k'z)_{\out}\le k' z_{\out}$ even at zero,
+each new factor is at most $k'$ times the old one. Thus for
+$1\le M\le e^t$,
+\[
+ \prod_b f_b\ge (k')^{-d-2n-\epsilon} e^{-\epsilon t}.
+\]
+In particular all factors are positive. By \eqref{eq:weighted-box}
+we have $f_b\le C e^{z_b t}$ with
+$C=2+\sum_{i,l}|A_{il}|$, using $|(Au-p)_i|\le2$ for the
+numerator bound. The nonnegative differences
+$\log C+z_b t-\log f_b$ sum to at most
+\[
+ (d+2n)\log C+(d+2n+\epsilon)\log k'+\epsilon t.
+\]
+Dividing by $t$ and using arbitrary $\epsilon>0$ gives
+$\log f_b/t=z_b+o(1)$ uniformly over the weights and all such
+pairs in \eqref{eq:weighted-box}.
+
+For $r=0,1,\ldots$ put $\delta=1/(r+2)$ and use
+\[
+ a_l=1 \quad(l\le m),\qquad
+ a_{m+j}=(1-\delta)\alpha_j,\qquad
+ w_i=(1-\delta)v_i+\delta m/n .
+\]
+The two sums agree. Take $t\ge r+2$ so large that the uniform
+estimate with $S_0=\varnothing$ has error at most $\delta$.
+Choose one pair in \eqref{eq:weighted-box} and write $u=(q,h)$.
+For the first main coordinate the estimate gives
+$\max(1,|q_1|)\ge e^{(1-\delta)t}>1$. Hence
+\[
+ e^{(1-\delta)t}\le H\le e^t,\qquad
+ |h_j|\le e^{(1-\delta)\alpha_j t}\le H^{\alpha_j}.
+\]
+It follows that $M=H$ and $\log H/t\to1$. Now apply the uniform
+estimate for any fixed $S_0$ to these very pairs. Letting $r\to\infty$
+and restoring $M$ in the numerator factors gives \eqref{eq:optimal}.
+\end{proof}
+
+\begin{lemma}\label{lem:columns}
+Both \eqref{eq:r0} and \eqref{eq:fr} pass to a selection of columns
+of $X$ without repetition.
+\end{lemma}
+\begin{proof}
+Embed a test matrix by inserting zero rows for the unselected input
+coordinates and retaining all numerator rows. Projection recovers
+the original columns, so independence persists. The product with
+the full error matrix is unchanged in either test.
+\end{proof}
+
+\begin{corollary}\label{cor:simultaneous}
+Suppose $A=[X\mid Y]$ over $F\cap\R$ satisfies \eqref{eq:r0real}.
+Then Theorem~\ref{thm:R} applies to $X$, and
+Theorem~\ref{thm:simultaneous} applies to $A$. In particular one may
+take the $m+k_0$ columns of any shifted remainder matrix in
+Corollary~\ref{cor:wr}, including the unshifted matrix at $\pi+\Lambda$
+for $\Omega=\PP$.
+
+For any $0<\tau<1$ put $\alpha_j=1-\tau$ and take $b=0$.
+The power $n$ on the right of \eqref{eq:rpp} is optimal, and the
+power of each integer coordinate factor on the left is optimal,
+all along a single sequence for any prescribed admissible $v_i$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:real-transfer} and Lemma~\ref{lem:columns} give the
+test for $X$. Applying Theorem~\ref{thm:R} to $A$ with no further
+parameters and zero shift gives \eqref{eq:homogeneous}. The remainder
+matrices even satisfy \eqref{eq:r0} by the proof of
+Corollary~\ref{cor:wr}.
+
+For any allowed $\alpha_j,v_i$, the exponents in \eqref{eq:optimal}
+give a full product of size $H^{n+o(1)}$, eventually below
+$H^{n+\eta}$ for every $\eta>0$. Replacing one integer coordinate
+factor by its $c$-th power, $c<1$, gives
+$H^{n-(1-c)\gamma+o(1)}$, where $\gamma=1$ for $q,p$ and
+$\gamma=\alpha_j$ for $h_j$. This is eventually below
+$H^{n-\epsilon}$ for every $0<\epsilon<(1-c)\gamma$.
+The sequence precedes the choices of $S_0$, coordinate, $c$ and
+exponent margins. Taking all $\alpha_j=1-\tau$ gives exactly the
+auxiliary constraints in \eqref{eq:rpp}. For instance, take all
+$v_i=(m+k_0(1-\tau))/n$.
+\end{proof}
 
 \section{What each hypothesis contributes}
 \label{sec:boundary}
@@ -1017,8 +1350,13 @@ already follows from \eqref{eq:W} without using \eqref{eq:Wp}. On a sequence of 
 $p$ and use $a=(q,p)$ with $\widehat H=\|a\|_\infty\asymp H$.
 Extract error exponents
 $e_i=\lim\min(m+n+1,-\log |X_iq-p_i|/\log\widehat H)$, capping
-zero errors as before. Then $\sum_i e_i>\sum_{j\le m}\beta_j$.
-Use row weights $1+e_i$. If $r\le n$, a row with $e_i>0$ is nonzero
+zero errors as before. Fix the violating exponent $\epsilon>0$ and
+put $\delta=\min(\epsilon,1)/2$. Eventually $\widehat H\le H^2$,
+so $H^{-\epsilon}\le\widehat H^{-\delta}$. Apply the truncation
+argument of Section~\ref{sec:R} with only the denominator factors
+and with row weights $1+e_i$. It gives
+$\sum_{j\le m}\beta_j+\delta\le\sum_i e_i$.
+If $r\le n$, a row with $e_i>0$ is nonzero
 on $T$ by the one-row case of Lemma~\ref{lem:transfer}, since the
 $q$ part of $a_*$ is nonzero. Extend it to $r$ independent error rows.
 Their weights alone contradict \eqref{eq:W}.
@@ -1088,6 +1426,10 @@ arXiv:2101.04055v2.
 \bibitem{Darling} M. Darling,
 \href{https://hexagonmath.org/pdf/2612.02173v1}{From curve periods to
 two-sided finite-prime digit bounds}, Hexagon 2612.02173v1.
+\bibitem{DS} T. Das and D. Simmons,
+\href{https://arxiv.org/abs/1510.09195v3}{A proof of the matrix
+version of Baker's conjecture in Diophantine approximation},
+arXiv:1510.09195v3.
 \bibitem{EF} J.-H. Evertse and R. G. Ferretti,
 \href{https://arxiv.org/abs/1008.2340v1}{A further improvement of the
 quantitative Subspace Theorem}, arXiv:1008.2340v1.
@@ -1114,5 +1456,8 @@ revision \texttt{0364b3e06d1c}. The declaration is
 \bibitem{Stacks} The Stacks Project Authors,
 \href{https://stacks.math.columbia.edu/tag/00FV}{Hilbert Nullstellensatz},
 Tag 00FV.
+\bibitem{Low} twinheterodox,
+\href{https://hexagonmath.org/pdf/2612.06146}{Curve periods and
+low-complexity digit expansions}, Hexagon 2612.06146v1.
 \end{thebibliography}
 \end{document}

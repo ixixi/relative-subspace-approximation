@@ -11,6 +11,10 @@ OrbitProof.Algebra.Separation	SEP
 OrbitProof.Algebra.Sharp	SEP SHARP
 OrbitProof.Algebra.Specialize	DOM R0
 OrbitProof.Algebra.Transfer	R0
+OrbitProof.Conjugation.Orbit	REAL
+OrbitProof.Conjugation.Real	REAL
+OrbitProof.Conjugation.Roots	REAL
+OrbitProof.Corollaries	POWER R REAL SIMOPT
 OrbitProof.Estimates.Arch	SCALAR ST
 OrbitProof.Estimates.Block	W
 OrbitProof.Estimates.Clear	W
@@ -114,6 +118,10 @@ OrbitProof.Nearest.Budget	R
 OrbitProof.Nearest.Restriction	R
 OrbitProof.Nearest.Scale	R
 OrbitProof.Nearest.Shift	RP
+OrbitProof.OptimalFamily.Columns	SIMOPT
+OrbitProof.OptimalFamily.Final	SIMOPT
+OrbitProof.OptimalFamily.Remainder	SIMOPT
+OrbitProof.OptimalFamily.Sharp	SIMOPT
 OrbitProof.Orbit.Basic	E
 OrbitProof.Orbit.Conjugates	E
 OrbitProof.Orbit.Factorial	LAMBDA
@@ -146,5 +154,27 @@ OrbitProof.Pivot.Scale	SCALE
 OrbitProof.Pivot.Selection	PIVOT
 OrbitProof.Pivot.Tensor	TENSOR PIVOT
 OrbitProof.Pivot.ValueKernel	TENSOR
+OrbitProof.RealExample.Complex	REALEX
+OrbitProof.RealExample.Final	REALEX
+OrbitProof.RealExample.Minors	REALEX
+OrbitProof.RealExample.Power	REALEX
+OrbitProof.RealExample.Real	REALEX
+OrbitProof.RealPlanes.Adjoin	REAL
+OrbitProof.RealPlanes.Closure	REAL
+OrbitProof.RealPlanes.Complex	REAL
+OrbitProof.RealPlanes.Descent	REAL
+OrbitProof.RealPlanes.Final	REAL RPP RP
+OrbitProof.RealPlanes.Formal	REAL RPP
+OrbitProof.RealPlanes.Germ	REAL
+OrbitProof.RealPlanes.Matrix	REAL
+OrbitProof.RealPlanes.Polynomial	REAL
+OrbitProof.RealPlanes.Tensor	REAL
+OrbitProof.Simultaneous.Bounds	SIMOPT
+OrbitProof.Simultaneous.Box	SIMOPT
+OrbitProof.Simultaneous.Diagonal	SIMOPT
+OrbitProof.Simultaneous.Final	SIMOPT
+OrbitProof.Simultaneous.Limits	SIMOPT
+OrbitProof.Simultaneous.Lower	SIMOPT
+OrbitProof.Simultaneous.Spec	SIMOPT
 OrbitProof.Weights	ADD
 OrbitReview.Solution	EXPLICIT

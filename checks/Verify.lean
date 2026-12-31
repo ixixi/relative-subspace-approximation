@@ -13,6 +13,10 @@ import all OrbitProof.Algebra.Separation
 import all OrbitProof.Algebra.Sharp
 import all OrbitProof.Algebra.Specialize
 import all OrbitProof.Algebra.Transfer
+import all OrbitProof.Conjugation.Orbit
+import all OrbitProof.Conjugation.Real
+import all OrbitProof.Conjugation.Roots
+import all OrbitProof.Corollaries
 import all OrbitProof.Estimates.Arch
 import all OrbitProof.Estimates.Block
 import all OrbitProof.Estimates.Clear
@@ -116,6 +120,10 @@ import all OrbitProof.Nearest.Budget
 import all OrbitProof.Nearest.Restriction
 import all OrbitProof.Nearest.Scale
 import all OrbitProof.Nearest.Shift
+import all OrbitProof.OptimalFamily.Columns
+import all OrbitProof.OptimalFamily.Final
+import all OrbitProof.OptimalFamily.Remainder
+import all OrbitProof.OptimalFamily.Sharp
 import all OrbitProof.Orbit.Basic
 import all OrbitProof.Orbit.Conjugates
 import all OrbitProof.Orbit.Factorial
@@ -148,6 +156,28 @@ import all OrbitProof.Pivot.Scale
 import all OrbitProof.Pivot.Selection
 import all OrbitProof.Pivot.Tensor
 import all OrbitProof.Pivot.ValueKernel
+import all OrbitProof.RealExample.Complex
+import all OrbitProof.RealExample.Final
+import all OrbitProof.RealExample.Minors
+import all OrbitProof.RealExample.Power
+import all OrbitProof.RealExample.Real
+import all OrbitProof.RealPlanes.Adjoin
+import all OrbitProof.RealPlanes.Closure
+import all OrbitProof.RealPlanes.Complex
+import all OrbitProof.RealPlanes.Descent
+import all OrbitProof.RealPlanes.Final
+import all OrbitProof.RealPlanes.Formal
+import all OrbitProof.RealPlanes.Germ
+import all OrbitProof.RealPlanes.Matrix
+import all OrbitProof.RealPlanes.Polynomial
+import all OrbitProof.RealPlanes.Tensor
+import all OrbitProof.Simultaneous.Bounds
+import all OrbitProof.Simultaneous.Box
+import all OrbitProof.Simultaneous.Diagonal
+import all OrbitProof.Simultaneous.Final
+import all OrbitProof.Simultaneous.Limits
+import all OrbitProof.Simultaneous.Lower
+import all OrbitProof.Simultaneous.Spec
 import all OrbitProof.Weights
 import all OrbitReview.Solution
 
@@ -203,6 +233,39 @@ example (hΩ : ST Ω) {x : ℝ} (hx : (x : ℂ) ∈ composite Ω)
     (ht : (x : ℂ) ∉ orbitField) : ∃ b : ℝ, (b : ℂ) ∉ composite Ω ∧ Approx.BadShift x b :=
   shift_counterexample hΩ hx ht
 
+example (hΩ : ST Ω) (X : Matrix I J (composite Ω)) :
+    FR (separation hΩ) X ↔
+      ∀ C : Matrix (J ⊕ I) I orbitClosure, (∀ i j, (C i j : ℂ).im = 0) →
+        LinearIndependent orbitClosure C.col →
+          ((errorMatrix X).map (fun x => (x : ℂ)) * C.map (fun x => (x : ℂ))).det ≠ 0 :=
+  realTests_iff (separation hΩ)
+
+include hΩ hreal in
+example (hr : R0Real X) : ParameterBound (composite Ω).val.toRingHom X ∧
+    ShiftBound (composite Ω).val.toRingHom X ∧
+    NearestShiftBound (composite Ω).val.toRingHom X ∧
+    NearestBound (composite Ω).val.toRingHom X :=
+  ⟨hr.parameters hΩ hreal, hr.shift hΩ hreal, hr.nearestShift hΩ hreal, hr.nearest hΩ hreal⟩
+
+example :
+    let z := Real.pi + ∑' j : ℕ, ((10 : ℝ) ^ (Nat.factorial (j + 1)))⁻¹
+    let x := (⟨(z : ℂ), explicit_mem⟩ : composite Curves.periodField)
+    let A : Matrix (Fin 2) (Fin 2) (composite Curves.periodField) := !![x, -(x ^ 2); x ^ 2, x]
+    FR periodSeparation A ∧ R0Real A ∧ ¬ R0 A ∧
+      ParameterBound (composite Curves.periodField).val.toRingHom A :=
+  RealExample.explicit_twist
+
+example {d : ℕ} (hd : 0 < d) : Approx.powerExponent explicitArgument d = d :=
+  explicit_power hd
+
+example {n m k₀ : ℕ} (hm : 0 < m) (hn : 0 < n)
+    (A : Matrix (Fin n) (Fin m ⊕ Fin k₀) ℝ) (h : Simultaneous.Lower A)
+    (α : Fin k₀ → ℝ) (v : Fin n → ℝ)
+    (hα : ∀ j, 0 < α j ∧ α j < 1) (hv : ∀ i, 0 ≤ v i)
+    (hs : ∑ i, v i = (m : ℝ) + ∑ j, α j) :
+    ∃ q h p, Simultaneous.Witness A α v q h p :=
+  Simultaneous.optimal h hm hn α v hα hv hs
+
 end
 
 private def required : List (String × Name) :=
@@ -235,7 +298,10 @@ private def required : List (String × Name) :=
    ("LAMBDA", `OrbitProof.factorialOrbit),
    ("EXPLICIT", `OrbitReview.wronskian_perturbed),
    ("POWER", `OrbitProof.power_approximation),
-   ("OPT", `OrbitProof.optimal_powers)]
+   ("OPT", `OrbitProof.optimal_powers),
+   ("REAL", `OrbitProof.R0Real.parameters),
+   ("REALEX", `OrbitProof.RealExample.explicit_twist),
+   ("SIMOPT", `OrbitProof.Simultaneous.optimal)]
 
 private def localModule (m : Name) : Bool :=
   (`OrbitProof).isPrefixOf m || m == `OrbitReview.Solution
@@ -379,7 +445,14 @@ run_cmd do
       `OrbitProof.explicit_pair, `OrbitProof.shifted_remainders, `OrbitProof.power_approximation,
       `OrbitProof.optimal_powers, `OrbitProof.auxiliary_exponent, `OrbitProof.shift_counterexample,
       `OrbitProof.optimal_sequence, `OrbitProof.auxiliary_sequence,
-      `OrbitProof.shift_counterexample_sequence] do
+      `OrbitProof.shift_counterexample_sequence,
+      `OrbitProof.R0Real.fr, `OrbitProof.FR.r0Real, `OrbitProof.realTests_iff,
+      `OrbitProof.FR.parameters, `OrbitProof.R0Real.parameters, `OrbitProof.R0Real.nearest,
+      `OrbitProof.R0Real.shift, `OrbitProof.R0Real.nearestShift, `OrbitProof.explicit_power,
+      `OrbitProof.RealExample.strict_parameters, `OrbitProof.RealExample.explicit_twist,
+      `OrbitProof.R0Real.simultaneous, `OrbitProof.Simultaneous.optimal,
+      `OrbitProof.Simultaneous.Optimal.sharp, `OrbitProof.explicitFamily_optimal,
+      `OrbitProof.explicitFamily_uniform] do
     unless mapped.contains n do errors := errors.push s!"Unmapped conclusion {n}"
   logInfo m!"Mapped {ids.size} claims and {labels.length} TeX labels"
   logInfo m!"Unfinished claims ({pending.size}) {pending}"
@@ -414,4 +487,37 @@ run_cmd do
   Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.shift_counterexample_sequence
     [`OrbitProof.Approx.increments, `OrbitProof.Approx.limit_of_steps,
      `OrbitProof.Approx.shifted_product_tail, `OrbitProof.remainders]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.R0Real.parameters
+    [`OrbitProof.FR.parameters, `OrbitProof.FR.rows, `OrbitProof.FR.rank, `OrbitProof.addWeights,
+     `OrbitProof.weightAndRank, `OrbitProof.R0Real.fr, `OrbitProof.RealDescent.tensor_specialize,
+     `OrbitProof.RealDescent.finite_extension, `OrbitProof.simpleRootLimit, `OrbitProof.Admissible.conj]
+    [`OrbitProof.R0.parameters, `OrbitProof.R0.transfer]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.R0Real.nearest
+    [`OrbitProof.R0Real.parameters, `OrbitProof.R0Real.nearestShift, `OrbitProof.R0Real.shift]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.realTests_iff
+    [`OrbitProof.FR.r0Real, `OrbitProof.R0Real.fr, `OrbitProof.RealDescent.eventually_minor,
+     `OrbitProof.RealDescent.eventually_product, `OrbitProof.composite_disjoint]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.RealExample.explicit_twist
+    [`OrbitProof.RealExample.strict_parameters, `OrbitProof.RealExample.real_obstruction,
+     `OrbitProof.RealExample.complex_failure, `OrbitProof.RealExample.sharp_transcendental,
+     `OrbitProof.FR.parameters, `OrbitProof.explicit_outside, `OrbitProof.periodST]
+    [`OrbitProof.R0.parameters, `OrbitProof.R0Real.fr]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.explicit_power
+    [`OrbitProof.power_approximation, `OrbitProof.explicit_outside, `OrbitProof.piBridge,
+     `OrbitProof.factorialOrbit, `OrbitProof.periodST]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.Simultaneous.optimal
+    [`OrbitProof.Simultaneous.diagonal, `OrbitProof.Simultaneous.weighted_box,
+     `OrbitProof.Simultaneous.uniform, `OrbitProof.Simultaneous.lower_all,
+     `OrbitProof.Simultaneous.height_control, `OrbitProof.Simultaneous.factor_limits]
+    [`OrbitProof.weightAndRank, `OrbitProof.R0.parameters]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.R0Real.simultaneous
+    [`OrbitProof.FR.columns, `OrbitProof.R0Real.parameters, `OrbitProof.FR.simultaneousOptimal,
+     `OrbitProof.Simultaneous.optimal]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.Simultaneous.Optimal.sharp
+    [`OrbitProof.Simultaneous.Witness.product_limit, `OrbitProof.Simultaneous.Witness.changed_limit,
+     `OrbitProof.Simultaneous.Witness.exponent_failure, `OrbitProof.Simultaneous.Witness.factor_failure]
+  Elab.Command.liftCoreM <| requirePath env localDecls `OrbitProof.explicitFamily_uniform
+    [`OrbitProof.explicitFamily_optimal, `OrbitProof.familyRemainder_optimal,
+     `OrbitProof.R0.columns, `OrbitProof.FR.columns, `OrbitProof.Simultaneous.optimal,
+     `OrbitProof.wronskian_R0, `OrbitProof.explicit_outside, `OrbitProof.periodST]
   if !pending.isEmpty then throwError "Unfinished claims ({pending.size}) {pending}"

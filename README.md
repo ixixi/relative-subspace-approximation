@@ -18,16 +18,22 @@ holds for **all** integer numerators $p_1,p_2$. The height threshold is independ
 
 Let $\Omega$ satisfy the projective subspace theorem specified in Section 2. The field $E$ consists of numbers with the approximation property in Definition 2.2. Its two groups of variables have different height constraints. Theorem 5.2 proves linear disjointness of $\Omega$ and $E$ over the algebraic numbers. Theorem 6.1 gives two restrictions on a single real limiting plane.
 
-Write $F=\Omega E$ and let $\bar E$ be the algebraic closure of $E$ in the complex numbers. For a real $n$ by $m$ matrix $X$ over $F$, assume that $\det([X\mid-I_n]C)$ is nonzero for every full column rank $(m+n)$ by $n$ matrix $C$ over $\bar E$. Fix real $Y,b$ over $F$ and $0<\tau\le1$. Write $\Pi(w)$ for the product of the parts away from the chosen primes of all coordinates of $w$. Theorem 2.3 gives
+Write $F=\Omega E$ and let $\bar E$ be the algebraic closure of $E$ in the complex numbers. For a real $n$ by $m$ matrix $X$ over $F$, assume that $\det([X\mid-I_n]C)$ is nonzero for every full column rank $(m+n)$ by $n$ matrix $C$ over $\bar E\cap\mathbb R$. This restriction to real test matrices matters. At the same $x$ as above, the [matrix with rows $(x,-x^2)$ and $(x^2,x)$](OrbitProof/RealExample/Final.lean) passes the real test but fails the complex one (Example 8.3).
+
+Fix real $Y,b$ over $F$ and $0<\tau\le1$. Write $\Pi(w)$ for the product of the parts away from the chosen primes of all coordinates of $w$. Theorem 2.3 gives
 
 $$
 \Pi(q)\Pi(h)\Pi(p)\prod_{i=1}^{n}|(Xq+Yh+b-p)_i|
 \ge H^{n-\epsilon}
 $$
 
-for every $\epsilon>0$, all integer $q$ with sufficiently large $H=\lVert q\rVert_\infty$, all integer $h$ with $|h_j|\le H^{1-\tau}$, and all integer $p$. No effective threshold is claimed. Section 8 proves sharpness by fixing one sequence of approximating pairs before choosing the exponents. A separate one-dimensional example with $\tau=1/3$ explains the cost of the smaller parameters. Section 9 shows how unrestricted real shifts can violate the estimate.
+for every $\epsilon>0$, all integer $q$ with sufficiently large $H=\lVert q\rVert_\infty$, all integer $h$ with $|h_j|\le H^{1-\tau}$, and all integer $p$. No effective threshold is claimed. Section 9 shows how unrestricted real shifts can violate the estimate.
 
-The [curve-period specialization](OrbitProof/Library.lean) provides the subspace theorem input. Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$ at every real $x\in F\setminus E$, including the explicit value above for the field of curve periods. The [comparison theorem](OrbitReview/Solution.lean) takes all dimensions and allows arbitrary rational polynomials evaluated at that value for the parameters and shift.
+The [curve-period specialization](OrbitProof/Library.lean) supplies the subspace theorem input. Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$ at every real $x\in F\setminus E$, including the explicit value above for the field of curve periods. [Corollary 8.2](OrbitProof/Corollaries.lean) gives $w_d(x)=d$ for all $d\ge1$. The [comparison theorem](OrbitReview/Solution.lean) takes all dimensions and allows arbitrary rational polynomials evaluated at that explicit value for the parameters and shift.
+
+## Simultaneous sharpness
+
+For the lower bound only $X$ has to pass the test. To show sharpness, suppose that the full matrix $[X\mid Y]$ passes it. Fix $0<\tau<1$, set $b=0$, and choose any nonnegative exponents $v_i$ of sum $m+k_0(1-\tau)$, where $k_0$ is the number of columns of $Y$. [Theorem 8.4](OrbitProof/Simultaneous/Final.lean) and [Corollary 8.6](OrbitProof/OptimalFamily/Final.lean) give a single sequence of triples $(q,h,p)$ with $H\to\infty$ and the stated bounds on $h$. The errors have sizes $H^{-v_i+o(1)}$. For every fixed finite set of primes the product on the left has size $H^{n+o(1)}$, and lowering any one coordinate power in the three integer products breaks the bound for sufficiently small $\epsilon>0$. The triples are chosen before the primes, the coordinate and its new power. The full remainder matrix gives examples in every dimension. At $\tau=1$ every auxiliary factor equals one.
 
 ## Reproduction
 

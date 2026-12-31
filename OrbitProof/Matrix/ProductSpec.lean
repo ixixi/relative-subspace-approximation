@@ -9,7 +9,7 @@ namespace OrbitProof
 
 variable {I J F : Type} [Fintype I] [Fintype J] [Field F]
 
-/-- The small parameters and the fixed shift are chosen before the threshold. -/
+/-- Fix Y and b. The threshold is uniform in the integer vectors q, h and p. -/
 def ParameterBound (e : F →+* ℂ) (X : Matrix I J F) : Prop :=
   ∀ {H : Type} [Fintype H] (Y : Matrix I H F) (b : I → F),
     (∀ i j, (e (Y i j)).im = 0) → (∀ i, (e (b i)).im = 0) →
