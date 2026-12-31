@@ -12,11 +12,13 @@ u_{\rm out} v_{\rm out} (p_1)_{\rm out} (p_2)_{\rm out}
 \left|2xu+3x^2v-p_2\right|\ge H^{2-\epsilon}
 $$
 
-holds for **all** integer numerators $p_1,p_2$. The height threshold is independent of those numerators. See [the proof of this example](OrbitProof/Examples/Explicit.lean).
+holds for **all** integer numerators $p_1,p_2$. The height threshold is independent of those numerators. See [the proof of this example](OrbitProof/Examples/Explicit.lean#L14-L25).
+
+**Lean 4 formalization.** All four theorems, twelve lemmas and three corollaries in the paper are [proved in Lean 4](checks/claims.tsv). The proofs use at most the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. None relies on an unproved external theorem.
 
 ## What the general theorem says
 
-Let $\Omega$ satisfy the projective subspace theorem specified in Section 2. The field $E$ consists of numbers with the approximation property in Definition 2.2. Its two groups of variables have different height constraints. Theorem 5.2 proves linear disjointness of $\Omega$ and $E$ over the algebraic numbers. Theorem 6.1 gives two restrictions on a single real limiting plane.
+The [general theorem](OrbitProof/RealPlanes/Final.lean#L62-L65) applies to every subfield $\Omega$ of $\mathbb C$ containing the algebraic numbers and satisfying the [projective subspace theorem](OrbitProof/Input/Subspace.lean#L31-L38) `ST Ω` of Section 2. The field $E$ consists of numbers with the approximation property in Definition 2.2. Its two groups of variables have different height constraints. Theorem 5.2 proves linear disjointness of $\Omega$ and $E$ over the algebraic numbers. Theorem 6.1 gives two restrictions on a single real limiting plane.
 
 Write $F=\Omega E$ and let $\bar E$ be the algebraic closure of $E$ in the complex numbers. For a real $n$ by $m$ matrix $X$ over $F$, assume that $\det([X\mid-I_n]C)$ is nonzero for every full column rank $(m+n)$ by $n$ matrix $C$ over $\bar E\cap\mathbb R$. This restriction to real test matrices matters. At the same $x$ as above, the [matrix with rows $(x,-x^2)$ and $(x^2,x)$](OrbitProof/RealExample/Final.lean) passes the real test but fails the complex one (Example 8.3).
 
@@ -29,7 +31,7 @@ $$
 
 for every $\epsilon>0$, all integer $q$ with sufficiently large $H=\lVert q\rVert_\infty$, all integer $h$ with $|h_j|\le H^{1-\tau}$, and all integer $p$. No effective threshold is claimed. Section 9 shows how unrestricted real shifts can violate the estimate.
 
-The [general theorem](OrbitProof/RealPlanes/Final.lean) takes `ST Ω` as a hypothesis. For the field of curve periods, [`periodST`](OrbitProof/Library.lean) proves it in Lean 4. The [explicit bounds](OrbitProof/Examples/Explicit.lean) therefore assume no unproved external theorem. The [checks](#reproduction) confirm that the transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+For the field of curve periods, [`periodST`](OrbitProof/Library.lean#L21-L22) proves `ST Ω` in Lean by [specializing](OrbitProof/Input/Subspace.lean#L42-L74) the [projective subspace theorem](vendor/oai/OAI/NumberTheory/Transcendence/CurvePeriods/PolynomialApproximation.lean#L17-L18). The [explicit bounds](OrbitProof/Examples/Explicit.lean) for $x=\pi+\sum_{j\ge1}10^{-j!}$ therefore require no additional subspace hypothesis.
 
 Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$ at every real $x\in F\setminus E$, including the explicit value above for the field of curve periods. [Corollary 8.2](OrbitProof/Corollaries.lean) gives $w_d(x)=d$ for all $d\ge1$. The [comparison theorem](OrbitReview/Solution.lean) takes all dimensions and allows arbitrary rational polynomials evaluated at that explicit value for the parameters and shift.
 
@@ -57,7 +59,7 @@ lake build OrbitReview.Challenge
 lake comparator
 ~~~
 
-The reference has one intentional proof hole and stays outside the solution and audit import graphs. The [proof guide](checks/README.md) explains what each test checks. To typeset the paper, copy [main.tex](paper/main.tex) into an empty directory and run the following command there.
+The reference has one intentional proof hole and stays outside the solution and audit import graphs. The [proof guide](checks/README.md#audit-scope) explains how the checks trace the proofs and their axiom dependencies through the imported library. To typeset the paper, copy [main.tex](paper/main.tex) into an empty directory and run the following command there.
 
 ~~~sh
 latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
