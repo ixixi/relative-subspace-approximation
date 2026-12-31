@@ -65,9 +65,11 @@ then satisfies
 for all integer $q$ of sufficiently large height $H=\|q\|_\infty$,
 all integer $h$ with $|h_j|\le H^{1-\tau}$ and all integer $p$.
 Here $Y,b$ over $F\cap\R$, $\epsilon>0$ and $0<\tau\le1$ are fixed.
-Here $\PO$ multiplies the parts of the coordinates away from a fixed
-finite set of primes, counting zero as one. For $0<\tau<1$ and suitable
-matrices the powers are simultaneously sharp. Every real $x\in F\setminus E$
+The product $\PO$ uses the parts of the coordinates away from a fixed
+finite set of primes, counting zero as one. If $[X\mid Y]$ passes the
+same test, then for $b=0$ and each $0<\tau<1$ a single sequence shows
+that the exponent $n$ and the powers of all integer coordinate factors
+are sharp. Every real $x\in F\setminus E$
 has polynomial approximation exponents $w_d(x)=d$ for all $d\ge1$.
 For the field of curve periods this includes the sum of $\pi$ and
 Liouville's constant.
@@ -1274,9 +1276,10 @@ $\log C+z_b t-\log f_b$ sum to at most
 \[
  (d+2n)\log C+(d+2n+\epsilon)\log k'+\epsilon t.
 \]
-Dividing by $t$ and using arbitrary $\epsilon>0$ gives
-$\log f_b/t=z_b+o(1)$ uniformly over the weights and all such
-pairs in \eqref{eq:weighted-box}.
+This bounds each difference separately. For fixed $S_0,\epsilon$,
+neither $C$ nor $k'$ depends on the weights or the pair in
+\eqref{eq:weighted-box}. Dividing by $t$ and taking $\epsilon$
+arbitrarily small gives $\log f_b/t=z_b+o(1)$ uniformly over these choices.
 
 For $r=0,1,\ldots$ put $\delta=1/(r+2)$ and use
 \[
@@ -1361,9 +1364,10 @@ on $T$ by the one-row case of Lemma~\ref{lem:transfer}, since the
 $q$ part of $a_*$ is nonzero. Extend it to $r$ independent error rows.
 Their weights alone contradict \eqref{eq:W}.
 If $r>n$, all $n$ error rows are independent on $T$ by
-Lemma~\ref{lem:transfer}. They and the $q$ coordinates span the
-dual of $T$ over $\mathcal L$, since each numerator coordinate is
-a linear combination of these rows. Extend the error rows to a
+Lemma~\ref{lem:transfer}. Together the error rows and the
+$q$-coordinate rows span the dual of $T$ over $\mathcal L$,
+since each $p_i$-coordinate row is a linear combination of the
+$q$-coordinate rows and the $i$th error row. Extend the error rows to a
 basis by $r-n$ of the $q$ coordinates, indexed by $J$. The real
 coordinate rows indexed by $J$ are independent, so extend $J$ to
 a coordinate basis $B$. The left side of \eqref{eq:W}
