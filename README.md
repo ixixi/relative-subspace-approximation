@@ -29,7 +29,9 @@ $$
 
 for every $\epsilon>0$, all integer $q$ with sufficiently large $H=\lVert q\rVert_\infty$, all integer $h$ with $|h_j|\le H^{1-\tau}$, and all integer $p$. No effective threshold is claimed. Section 9 shows how unrestricted real shifts can violate the estimate.
 
-The [curve-period specialization](OrbitProof/Library.lean) supplies the subspace theorem input. Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$ at every real $x\in F\setminus E$, including the explicit value above for the field of curve periods. [Corollary 8.2](OrbitProof/Corollaries.lean) gives $w_d(x)=d$ for all $d\ge1$. The [comparison theorem](OrbitReview/Solution.lean) takes all dimensions and allows arbitrary rational polynomials evaluated at that explicit value for the parameters and shift.
+The [general theorem](OrbitProof/RealPlanes/Final.lean) takes `ST Ω` as a hypothesis. For the field of curve periods, [`periodST`](OrbitProof/Library.lean) proves it in Lean 4. The [explicit bounds](OrbitProof/Examples/Explicit.lean) therefore assume no unproved external theorem. The [checks](#reproduction) confirm that the transitive axiom dependencies are limited to the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$ at every real $x\in F\setminus E$, including the explicit value above for the field of curve periods. [Corollary 8.2](OrbitProof/Corollaries.lean) gives $w_d(x)=d$ for all $d\ge1$. The [comparison theorem](OrbitReview/Solution.lean) takes all dimensions and allows arbitrary rational polynomials evaluated at that explicit value for the parameters and shift.
 
 ## Simultaneous sharpness
 
@@ -48,7 +50,7 @@ lake env lean checks/VerifyExternal.lean
 lake env lean checks/VerifyFinal.lean
 ~~~
 
-The [toolchain](lean-toolchain) pins Lean 4.35.0 and the [Lake configuration](lakefile.toml) pins mathlib. The default target builds the proof of the paper. The second build adds the solution and the rest of the external library. The checks restrict transitive axioms to `propext`, `Quot.sound` and `Classical.choice`. On Linux, run the separate comparison with the Lean toolchain's sandbox dependencies installed.
+The [toolchain](lean-toolchain) pins Lean 4.35.0 and the [Lake configuration](lakefile.toml) pins mathlib. The default target builds the proof of the paper. The second build adds the solution and the rest of the external library. On Linux, run the separate comparison with the Lean toolchain's sandbox dependencies installed.
 
 ~~~sh
 lake build OrbitReview.Challenge
