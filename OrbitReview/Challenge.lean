@@ -3,8 +3,20 @@ module
 public import Mathlib
 
 /-!
-Independent comparison target for the explicit specialization in Paper I.
-The sole placeholder here belongs only to the Challenge.
+# Uniform multiplicative approximation at π plus Liouville's constant
+
+Take the remainders of Z^(n+j) modulo (Z−x)^n for 0 ≤ j < m.
+Their coefficients in degrees 0 through n−1 form the columns of X.
+Here x is π plus the decimal factorial series. The additional matrix
+and shift have entries given by any fixed rational polynomials at x.
+
+For each fixed choice of the data there is one height threshold for
+all integer vectors q, h and p in the ranges below. Only q determines
+the height. The product counts each zero coordinate as one and removes
+the primes in S from every nonzero integer coordinate. The case k = 0
+has no auxiliary parameters.
+
+This is the explicit family in Section 9 of the paper.
 -/
 
 public section

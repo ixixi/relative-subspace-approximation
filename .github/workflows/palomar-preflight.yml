@@ -1,0 +1,32 @@
+name: WR-I r07 Palomar preflight
+run-name: WR-I r07 full check at ${{ github.sha }}
+
+on:
+  push:
+    branches:
+      - palomar/r07
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    if: >-
+      github.repository == 'ixixi/relative-subspace-approximation' &&
+      github.ref == 'refs/heads/palomar/r07' &&
+      github.event_name == 'push' &&
+      github.event.deleted == false &&
+      github.event.forced == false &&
+      github.event.after == github.sha &&
+      github.event.head_commit.id == github.sha &&
+      (github.event.head_commit.message == 'WR-I r07 [palomar-full]' ||
+       github.event.head_commit.message == fromJSON('"WR-I r07 [palomar-full]\n"'))
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: pa81d218f301
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

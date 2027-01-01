@@ -39,6 +39,12 @@ Corollary 8.1 verifies the determinant condition for remainders modulo $(Z-x)^n$
 
 For the lower bound only $X$ has to pass the test. To show sharpness, suppose that the full matrix $[X\mid Y]$ passes it. Fix $0<\tau<1$, set $b=0$, and choose any nonnegative exponents $v_i$ of sum $m+k_0(1-\tau)$, where $k_0$ is the number of columns of $Y$. [Theorem 8.4](OrbitProof/Simultaneous/Final.lean) and [Corollary 8.6](OrbitProof/OptimalFamily/Final.lean) give a single sequence of triples $(q,h,p)$ with $H\to\infty$ and the stated bounds on $h$. The errors have sizes $H^{-v_i+o(1)}$. For every fixed finite set of primes the product on the left has size $H^{n+o(1)}$, and lowering any one coordinate power in the three integer products breaks the bound for sufficiently small $\epsilon>0$. The triples are chosen before the primes, the coordinate and its new power. The full remainder matrix gives examples in every dimension. At $\tau=1$ every auxiliary factor equals one.
 
+## Scope of the comparison
+
+The [comparison](comparator.json) selects just [`OrbitReview.wronskian_perturbed`](OrbitReview/Solution.lean), the explicit family in [Section 9](paper/main.pdf). Write $x=\pi+\sum_{j\ge1}10^{-j!}$. For $n,m\ge1$, column $j$ of $X$ lists the coefficients in degrees $0$ through $n-1$ of the remainder of $Z^{n+j}$ modulo $(Z-x)^n$, starting at $j=0$. Choose any $k\ge0$ auxiliary columns and any fixed rational polynomials in $x$ for the entries of $Y$ and $b$.
+
+For each such choice, finite set of primes, $0<\tau\le1$ and $\epsilon>0$, one threshold works in the displayed product bound for all $q,h,p$ in the stated ranges. The case $k=0$ permits a shift with no auxiliary columns. The [proof](OrbitProof/Examples/Explicit.lean) supplies `periodST` and verifies the determinant condition. The broader results and sharpness statements above have their own [checks](checks/README.md).
+
 ## Reproduction
 
 With elan and Git installed, run these commands from the repository root.
@@ -59,7 +65,7 @@ lake build OrbitReview.Challenge
 lake comparator
 ~~~
 
-The reference has one intentional proof hole and stays outside the solution and audit import graphs. The [proof guide](checks/README.md#audit-scope) explains how the checks trace the proofs and their axiom dependencies through the imported library. To typeset the paper, copy [main.tex](paper/main.tex) into an empty directory and run the following command there.
+The [reference](OrbitReview/Challenge.lean) has one intentional proof hole and stays outside the solution and audit import graphs. The [proof guide](checks/README.md#audit-scope) explains how the checks trace the proofs and their axiom dependencies through the imported library. To typeset the paper, copy [main.tex](paper/main.tex) into an empty directory and run the following command there.
 
 ~~~sh
 latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
@@ -68,5 +74,9 @@ latexmk -pdf -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
 ## Sources and preparation
 
 The [vendored sources](vendor/oai/README.md) record their origin, compatibility edits and [Apache 2.0 license](vendor/oai/LICENSE). This paper uses the projective subspace theorem for curve periods and the results about $\pi$. The theorem on logarithms of algebraic numbers is included for the companion paper on rounded powers. The two entry points share a single copy of their common dependencies.
+
+The paper is available on [Hexagon](https://hexagonmath.org/abs/2612.12916v1) and [Zenodo](https://doi.org/10.5281/zenodo.25820993). The paper and TeX source are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The project's own code and comparison files are under [Apache-2.0](LICENSE).
+
+YURI ODAGIRI is responsible for the formalization and understands parts of the work. AI systems generated most of it. Only AI agents reviewed the Lean code. Earlier versions of the paper also received external AI review.
 
 Yuri Odagiri supplied the source material and commissioned development, formalization and review. OpenAI Codex agents using GPT-6 developed proofs, implemented and checked the Lean formalization, adapted the upstream library to Lean 4.35.0 and reviewed, revised and proofread the English preprint. See [citation information](CITATION.cff) and [formalization metadata](formalization.yaml).

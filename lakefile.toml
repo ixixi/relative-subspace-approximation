@@ -12,6 +12,7 @@ name = "OrbitProof"
 
 [[lean_lib]]
 name = "OrbitReview"
+globs = ["OrbitReview.+"]
 
 [[lean_lib]]
 name = "OAI"

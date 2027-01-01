@@ -1,61 +1,129 @@
 version: v0.4
 project:
   name: A relative subspace theorem and sharp multiplicative approximation with sparse perturbations
-  description: >
-    A relative weight inequality and a strict rank bound yield a product estimate
-    for all integer numerators, with fixed shifts over the compositum and smaller integer parameters.
-    The comparison covers the explicit family of remainder matrices at the sum
-    of pi and Liouville's constant.
-  authors:
-    - Yuri Odagiri
+  description: >-
+    How small can the product of the errors in several linear forms be
+    when all integer numerators are allowed? For coefficients in the
+    compositum of a field satisfying a projective subspace theorem and
+    a field of sparse perturbations, we prove a relative weight inequality
+    and a strict bound on the rank of the small forms on one real plane.
+    A determinant condition then gives a multiplicative lower bound
+    uniform in the numerators and in smaller integer parameters.
+    The comparison treats the explicit remainder matrices at π plus
+    Liouville's constant in all positive dimensions. The auxiliary matrix
+    and shift may have arbitrary fixed rational polynomial entries at
+    this number. The proof supplies the curve-period subspace theorem
+    and verifies the determinant condition for this family.
+  authors: [YURI ODAGIRI]
+  responsible_maintainers: [YURI ODAGIRI]
+  license: Apache-2.0
 classification:
   arxiv: [math.NT]
-  msc2020: ["11J13"]
+  msc2020: [11J13]
 sources:
   - title: A relative subspace theorem and sharp multiplicative approximation with sparse perturbations
     authors: [YURI ODAGIRI]
     type: paper
+    id: https://hexagonmath.org/abs/2612.12916v1
+    location: Section 9, Explicit uniform family, using Theorem 2.3 and Corollary 8.1
     relationship: formalizes
-    location: "Preprint dated 31 December 2026, Section 9, explicit uniform family from Theorem 2.3 and Corollary 8.1"
-    note: "The preprint in paper/main.pdf and its Lean proof were developed together."
+    license: CC-BY-4.0
+    note: >-
+      The preprint and Lean proof were developed together. The PDF and
+      LaTeX source are archived at https://doi.org/10.5281/zenodo.25820993.
+      Hexagon lists the contributor under no-human-author-claimed. The
+      formalization project identifies the person responsible for this code.
+  - title: Lacunary series are transcendental over the field of curve periods
+    authors: [S. Krisman]
+    id: https://hexagonmath.org/abs/2612.01588v1
+    type: paper
+    location: Theorem 1.1
+    relationship: background
+    note: The introduction discusses this earlier application of a subspace theorem to lacunary series.
+  - title: Curve periods and low-complexity digit expansions
+    authors: [twinheterodox]
+    id: https://hexagonmath.org/abs/2612.06146v1
+    type: paper
+    location: Theorem 1
+    relationship: background
+    note: A related linear disjointness result concerns digit expansions of low complexity.
+  - title: Linear disjointness of E-values and Mahler values
+    authors: [C. D. Long]
+    id: https://hexagonmath.org/abs/2612.05973v1
+    type: paper
+    location: Theorem 1 and Proposition 4
+    relationship: background
+    note: The comparison in Section 1 explains the different approximation condition used for the perturbation field.
+related_formalizations:
+  - id: https://github.com/ixixi/relative-subspace-approximation/tree/07829694def4074ddc30f5040720c644f36cea7d
+    relationship: builds-on
+    note: This repository contains the substantive Lean development and the comparison theorem from the accompanying preprint.
+  - id: https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean
+    relationship: builds-on
+    note: >-
+      We ported the projective subspace theorem for curve periods and
+      the results on π to Lean 4.35.0. The same library includes the
+      logarithm theorem used by the companion paper. See vendor/oai/README.md
+      for the import closures and compatibility changes.
+  - id: https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679
+    relationship: builds-on
+    note: Mathlib supplies the real numbers, polynomials, prime factorization and finite products in the comparison.
 automation:
   methods:
     - method: agent
       framework: OpenAI Codex
-      models: ["GPT-6"]
-      tool_setup: "Lean 4.35.0 with Lake and mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679."
-  notes: >
-    Yuri Odagiri supplied source material and commissioned development,
-    formalization and review. Codex agents developed proofs, implemented and
-    checked the formalization, ported the upstream library and revised and
-    proofread the English preprint.
+      models: [GPT-6]
+      tool_setup: Lean 4.35.0 with Lake and the pinned Mathlib revision.
+    - method: other
+      framework: External AI review
+      tool_setup: Review of earlier versions of the manuscript.
+  notes: >-
+    YURI ODAGIRI supplied the source material and directed the project.
+    AI systems generated most of the work. OpenAI Codex agents developed
+    proofs, prepared the paper, implemented the Lean code, ported the
+    upstream library and prepared the comparison.
 review:
-  status: unchecked
-  notes: "Codex agents reviewed the mathematics and compared the paper with the Lean declarations. No independent human review is asserted."
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    Codex agents reviewed the mathematical arguments, Lean proofs and
+    correspondence with the paper. The manuscript also received external
+    AI review. YURI ODAGIRI understands parts of the work.
+    Only AI agents reviewed the Lean code.
+fidelity:
+  divergences: >-
+    The selected statement is the explicit family in Section 9. The more
+    general field theorem assumes ST Ω. The comparison uses the proved
+    curve-period specialization and requires no such input. The general
+    weight, determinant, approximation exponent and sharpness results are
+    checked separately in the library.
 alignment:
   statements:
-    - source: "Section 9, explicit remainder matrices with polynomial parameters and shifts at the sum of pi and Liouville's constant"
+    - source: Section 9, Explicit uniform family
       lean: OrbitReview.wronskian_perturbed
       module: OrbitReview.Solution
       status: proved
+      note: >-
+        For x equal to π plus the decimal factorial series, take the
+        coefficient columns of the remainders of Z^(n+j) modulo (Z−x)^n
+        for j from 0 to m−1. Fix the primes, the polynomials giving Y and b,
+        0 < τ ≤ 1 and ε > 0. One threshold for H, the maximum absolute
+        coordinate of q, works for every q at or above it, every h of size
+        at most H^(1−τ) and every integer numerator vector p. The product
+        of the absolute errors times all the prime-stripped coordinate
+        factors of q, h and p is at least H^(n−ε). Zero contributes one.
 status:
-  scope: >
-    The comparison concerns one theorem. The independent reference statement
-    has a deliberate placeholder isolated from the solution. The correspondence
-    for the rest of the paper is in checks/claims.tsv.
+  scope: >-
+    Comparator checks this one theorem. The counts concern its proof
+    and exclude the deliberate hole in OrbitReview.Challenge.
+    The correspondence for the paper is in checks/claims.tsv. Priority
+    beyond the comparisons in the introduction is unknown.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  axioms: [propext, Quot.sound, Classical.choice]
   main_results:
     - declaration: OrbitReview.wronskian_perturbed
       file: OrbitReview/Solution.lean
       comparator_config: comparator.json
       sorry_count: 0
-      axioms: ["propext", "Quot.sound", "Classical.choice"]
-related_formalizations:
-  - id: "https://github.com/openai/math/tree/0364b3e06d1c3b91010358658966a9ae79491f15/lean"
-    relationship: builds-on
-    note: >
-      Uses the projective subspace theorem for curve periods, membership of
-      pi in the same field and transcendence of pi. See vendor/oai/README.md
-      for the declarations, import closures and compatibility changes.
+      axioms: [propext, Quot.sound, Classical.choice]
